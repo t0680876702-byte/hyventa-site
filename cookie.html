@@ -54,6 +54,7 @@
     <div class="lang">
       <button data-lang="en" class="active">EN</button>
       <button data-lang="es">ES</button>
+      <button data-lang="de">DE</button>
       <button data-lang="uk">UK</button>
     </div>
     <a class="back" href="index.html">← Home</a>
@@ -179,6 +180,34 @@
 <h2>7. Контакти</h2>
 <p>Питання щодо файлів cookie: <strong>hellohyventa@gmail.com</strong></p>
 </div>
+<div class="lang-doc" data-lang="de">
+<h1>Cookie-Richtlinie</h1>
+<p><em>Stand: 17. September 2026</em></p>
+<p>Diese Cookie-Richtlinie erklärt, wie <strong>Hyventa</strong> („wir“, „uns“) Cookies und ähnliche Technologien auf unserer Website einsetzt. Sie ist zusammen mit unserer Datenschutzerklärung zu lesen.</p>
+<h2>1. Was sind Cookies?</h2>
+<p>Cookies sind kleine Textdateien, die beim Besuch einer Website auf Ihrem Gerät gespeichert werden. Sie sorgen dafür, dass die Website funktioniert, merken sich Ihre Einstellungen und helfen zu verstehen, wie die Seite genutzt wird. Ähnliche Technologien sind Local Storage und Pixel.</p>
+<h2>2. Arten von Cookies, die wir verwenden</h2>
+<table><thead><tr><th>Kategorie</th><th>Zweck</th><th>Einwilligung erforderlich?</th></tr></thead><tbody>
+<tr><td><strong>Essenziell</strong></td><td>Kernfunktionen: Sicherheit, Lastverteilung, Speichern Ihrer Sprach- und Cookie-Auswahl sowie Betrieb des KI-Assistenten auf der Website</td><td>Nein (zwingend erforderlich)</td></tr>
+<tr><td><strong>Analyse</strong></td><td>Traffic verstehen und Website verbessern (z. B. besuchte Seiten, aggregierte Statistiken)</td><td>Ja</td></tr>
+<tr><td><strong>Funktional</strong></td><td>Einstellungen merken und Funktionen erweitern</td><td>Ja</td></tr>
+<tr><td><strong>Marketing</strong></td><td>Kampagnen messen und relevante Anzeigen zeigen (nur falls aktiviert)</td><td>Ja</td></tr>
+</tbody></table>
+<p>Wir setzen <strong>keine</strong> nicht-essenziellen Cookies ein, bevor Sie über das Cookie-Banner einwilligen.</p>
+<h2>3. Der KI-Assistent auf der Website</h2>
+<p>Unser Website-Assistent (das Chat-Widget) nutzt essenziellen Speicher, um Ihre Gesprächssitzung aufrechtzuerhalten. Er verwendet Ihre Daten nicht zum Training von KI-Modellen. Einzelheiten finden Sie in der Datenschutzerklärung.</p>
+<h2>4. Cookies von Drittanbietern</h2>
+<p>Einige Cookies können von genutzten Drittanbietern gesetzt werden (z. B. Analyseanbieter oder Google bei eingebetteten Inhalten). Diese Anbieter setzen Cookies gemäß ihren eigenen Richtlinien.</p>
+<h2>5. Ihre Auswahl verwalten</h2>
+<ul>
+<li>- Nutzen Sie das <strong>Cookie-Banner</strong> auf unserer Website, um nicht-essenzielle Cookies anzunehmen oder abzulehnen und Ihre Entscheidung jederzeit zu ändern.</li>
+<li>- Sie können Cookies auch in den Einstellungen Ihres Browsers blockieren oder löschen. Das Blockieren essenzieller Cookies kann Teile der Website beeinträchtigen.</li>
+</ul>
+<h2>6. Änderungen</h2>
+<p>Wir können diese Richtlinie aktualisieren; das Datum „Stand“ zeigt die aktuelle Version.</p>
+<h2>7. Kontakt</h2>
+<p>Fragen zu Cookies: <strong>hellohyventa@gmail.com</strong></p>
+</div>
 </main>
 <footer>
   <a href="/privacy">Privacy</a> ·
@@ -189,11 +218,11 @@
   <div style="margin-top:10px;">© <span id="year">2026</span> Hyventa · <span id="rights">All rights reserved.</span></div>
 </footer>
 <script>
-var BACK = {"en": "← Home", "es": "← Inicio", "uk": "← На головну"};
-var RIGHTS = {"en": "All rights reserved.", "es": "Todos los derechos reservados.", "uk": "Усі права захищено."};
+var BACK = {"en": "← Home", "es": "← Inicio", "de": "← Startseite", "uk": "← На головну"};
+var RIGHTS = {"en": "All rights reserved.", "es": "Todos los derechos reservados.", "de": "Alle Rechte vorbehalten.", "uk": "Усі права захищено."};
 function applyLang(lang){
   if(!document.querySelector('.lang-doc[data-lang="'+lang+'"]')) lang='en';
-  try{ localStorage.setItem('hyventa_lang', lang); }catch(e){}
+  try{ localStorage.setItem('hyventa_lang', lang); localStorage.setItem('hv_lang', lang); }catch(e){}
   document.documentElement.lang = lang;
   document.querySelectorAll('.lang-doc').forEach(function(d){
     d.classList.toggle('active', d.getAttribute('data-lang')===lang);
@@ -209,7 +238,7 @@ document.querySelectorAll('.lang button').forEach(function(b){
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 var saved='en';
-try{ saved=(localStorage.getItem('hyventa_lang')||navigator.language||'en').slice(0,2); }catch(e){}
+try{ saved=(localStorage.getItem('hyventa_lang')||localStorage.getItem('hv_lang')||navigator.language||'en').slice(0,2); }catch(e){}
 applyLang(saved);
 </script>
 </body>

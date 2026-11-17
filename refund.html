@@ -54,6 +54,7 @@
     <div class="lang">
       <button data-lang="en" class="active">EN</button>
       <button data-lang="es">ES</button>
+      <button data-lang="de">DE</button>
       <button data-lang="uk">UK</button>
     </div>
     <a class="back" href="index.html">← Home</a>
@@ -209,6 +210,41 @@
 <h2>8. Контакти</h2>
 <p>Питання щодо оплати та повернень: <strong>hellohyventa@gmail.com</strong></p>
 </div>
+<div class="lang-doc" data-lang="de">
+<h1>Rückerstattungs- &amp; Kündigungsrichtlinie</h1>
+<p><em>Stand: 17. September 2026</em></p>
+<p>Diese Richtlinie erklärt, wie Kündigungen und Rückerstattungen für Abonnements und Einrichtungsgebühren von <strong>Hyventa</strong> („wir“, „uns“) funktionieren. Sie ist Bestandteil unserer Allgemeinen Geschäftsbedingungen.</p>
+<h2>1. So starten Sie</h2>
+<ul>
+<li>- Sie konfigurieren einen AI-Mitarbeiter und senden eine Anfrage; wir prüfen sie und stimmen die Anforderungen vor jeder Abbuchung mit Ihnen ab.</li>
+<li>- Es erfolgt keine Zahlung, bevor die kommerziellen Konditionen mit Ihnen bestätigt sind.</li>
+</ul>
+<h2>2. Kündigung Ihres Abonnements</h2>
+<ul>
+<li>- Sie können jederzeit per E-Mail an <a href="mailto:hellohyventa@gmail.com">hellohyventa@gmail.com</a> kündigen.</li>
+<li>- Mit der Kündigung werden alle <strong>künftigen</strong> Abbuchungen gestoppt. Ihr Dienst bleibt bis zum Ende des laufenden bezahlten Zeitraums aktiv — eine vorzeitige Teilabschaltung findet nicht statt.</li>
+</ul>
+<h2>3. Rückerstattung von Abogebühren</h2>
+<ul>
+<li>- Monatliche Abogebühren sind für den bereits begonnenen Abrechnungszeitraum grundsätzlich <strong>nicht erstattungsfähig</strong>, da der Dienst fortlaufend erbracht wird.</li>
+<li>- <strong>14-tägige Kulanzfrist:</strong> Wenn Sie erstmalig zahlender Kunde sind und uns innerhalb von 14 Tagen nach Ihrer ersten Zahlung kontaktieren, erstatten wir diese erste Zahlung, sofern der Dienst nicht missbräuchlich genutzt wurde. Diese Regelung erfolgt freiwillig aus Kulanz.</li>
+<li>- Sofern zwingendes Verbraucherschutzrecht Ihres Landes ein weitergehendes Widerrufsrecht vorsieht, hat dieses Vorrang.</li>
+</ul>
+<h2>4. Einrichtungsgebühren</h2>
+<ul>
+<li>- Einmalige Einrichtungsgebühren decken Konfigurations- und Onboarding-Leistungen für Sie ab.</li>
+<li>- Sobald mit der Einrichtung <strong>begonnen</strong> wurde, ist die Einrichtungsgebühr nicht mehr erstattungsfähig.</li>
+<li>- Bei Kündigung vor Beginn der Einrichtungsarbeiten wird die Gebühr vollständig erstattet.</li>
+</ul>
+<h2>5. Zusatzmodule &amp; nutzungsabhängige Gebühren</h2>
+<p>Optionale „Skills“, Erweiterungen oder nutzungsabhängige Gebühren (z. B. Mediengenerierung) werden nach Verbrauch abgerechnet und sind nach Erbringung nicht erstattungsfähig.</p>
+<h2>6. Rückerstattung anfordern</h2>
+<p>Schreiben Sie an <strong>hellohyventa@gmail.com</strong> mit Ihren Bestelldaten und dem Grund. Wir antworten in der Regel innerhalb von 5 Werktagen. Genehmigte Rückerstattungen gehen zurück auf Ihre ursprüngliche Zahlungsmethode; die Gutschriftdauer hängt von Ihrer Bank oder Ihrem Zahlungsanbieter ab.</p>
+<h2>7. Rückbuchungen (Chargebacks)</h2>
+<p>Bitte kontaktieren Sie uns immer zuerst — die meisten Anliegen lassen sich schnell klären. Eine Rückbuchung ohne vorherige Kontaktaufnahme kann zur vorübergehenden Aussetzung des Dienstes während der Prüfung führen.</p>
+<h2>8. Kontakt</h2>
+<p>Fragen zu Abrechnung und Rückerstattungen: <strong>hellohyventa@gmail.com</strong></p>
+</div>
 </main>
 <footer>
   <a href="/privacy">Privacy</a> ·
@@ -219,11 +255,11 @@
   <div style="margin-top:10px;">© <span id="year">2026</span> Hyventa · <span id="rights">All rights reserved.</span></div>
 </footer>
 <script>
-var BACK = {"en": "← Home", "es": "← Inicio", "uk": "← На головну"};
-var RIGHTS = {"en": "All rights reserved.", "es": "Todos los derechos reservados.", "uk": "Усі права захищено."};
+var BACK = {"en": "← Home", "es": "← Inicio", "de": "← Startseite", "uk": "← На головну"};
+var RIGHTS = {"en": "All rights reserved.", "es": "Todos los derechos reservados.", "de": "Alle Rechte vorbehalten.", "uk": "Усі права захищено."};
 function applyLang(lang){
   if(!document.querySelector('.lang-doc[data-lang="'+lang+'"]')) lang='en';
-  try{ localStorage.setItem('hyventa_lang', lang); }catch(e){}
+  try{ localStorage.setItem('hyventa_lang', lang); localStorage.setItem('hv_lang', lang); }catch(e){}
   document.documentElement.lang = lang;
   document.querySelectorAll('.lang-doc').forEach(function(d){
     d.classList.toggle('active', d.getAttribute('data-lang')===lang);
@@ -239,7 +275,7 @@ document.querySelectorAll('.lang button').forEach(function(b){
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 var saved='en';
-try{ saved=(localStorage.getItem('hyventa_lang')||navigator.language||'en').slice(0,2); }catch(e){}
+try{ saved=(localStorage.getItem('hyventa_lang')||localStorage.getItem('hv_lang')||navigator.language||'en').slice(0,2); }catch(e){}
 applyLang(saved);
 </script>
 </body>

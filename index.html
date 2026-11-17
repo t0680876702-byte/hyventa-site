@@ -39,7 +39,7 @@
     --radius: 22px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     background: radial-gradient(1200px 600px at 50% -10%, #1a2340 0%, transparent 60%), var(--bg);
@@ -47,7 +47,8 @@
     color: var(--text);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
   a { color: inherit; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
@@ -55,36 +56,42 @@
   /* ---------- Header ---------- */
   header.nav {
     position: sticky; top: 0; z-index: 500;
-    background: rgba(10,14,26,.82); backdrop-filter: blur(14px);
+    background: rgba(10,14,26,.86); backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.5px; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+  .brand {
+    display: flex; align-items: center; gap: 0; font-weight: 800; font-size: 20px;
+    letter-spacing: -.5px; text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  }
   .brand .logo {
-    width: 32px; height: 32px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    width: 32px; height: 32px; border-radius: 9px; margin-right: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #5270f5, #8452f7);
     display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 900;
   }
-  .brand span.dot { color: var(--accent); }
-  .nav-links { display: flex; align-items: center; gap: 26px; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: .2s; }
+  .brand span.dot {
+    width: auto; height: auto; border-radius: 0; background: transparent; cursor: inherit;
+    color: var(--accent); text-decoration: none;
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: .2s; white-space: nowrap; }
   .nav-links a:hover { color: var(--text); }
-  .lang { display: flex; gap: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
+  .lang { display: flex; gap: 4px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 4px; flex-shrink: 0; }
   .lang button {
     border: none; background: transparent; color: var(--muted); cursor: pointer;
     font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; transition: .2s;
   }
-  .lang button.active { background: var(--accent); color: #fff; }
-  .cta-btn {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; text-decoration: none;
+  .lang button.active { background: #5270f5; color: #fff; }
+  .cta-btn, .nav-links a.cta-btn, .nav-links a.cta-btn:visited {
+    background: linear-gradient(135deg, #5270f5, #8452f7); color: #fff; text-decoration: none;
     font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px; transition: .2s;
     white-space: nowrap;
   }
-  .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(108,140,255,.35); }
-  .burger { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; }
+  .cta-btn:hover, .nav-links a.cta-btn:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(82,112,245,.42); }
+  .burger { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; line-height: 1; padding: 4px 6px; }
 
   /* ---------- Hero ---------- */
-  .hero { text-align: center; padding: 60px 0 20px; }
+  .hero { text-align: center; padding: 60px 24px 20px; }
   .eyebrow {
     display: inline-block; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
     color: var(--accent); background: rgba(108,140,255,.1); border: 1px solid rgba(108,140,255,.25);
@@ -99,10 +106,10 @@
   .hero p.sub { color: var(--muted); font-size: clamp(15px, 2.5vw, 20px); max-width: 660px; margin: 0 auto 26px; }
   .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, #5270f5, #8452f7); color: #fff; text-decoration: none;
     font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 999px; transition: .2s;
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(108,140,255,.4); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(82,112,245,.45); }
   .btn-ghost {
     background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none;
     font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 999px; transition: .2s;
@@ -208,24 +215,28 @@
 
   /* ---------- Ava widget ---------- */
   #ava-bubble {
-    position: fixed; bottom: 150px; right: 26px; z-index: 901;
-    width: 64px; height: 64px; border-radius: 50%; cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center; font-size: 30px; color: #fff;
-    box-shadow: 0 12px 34px rgba(108,140,255,.5); border: none; transition: .25s;
+    position: fixed; bottom: 22px; right: 22px; z-index: 901;
+    width: 60px; height: 60px; border-radius: 50%; cursor: pointer;
+    background: linear-gradient(135deg, #5270f5, #8452f7);
+    display: grid; place-items: center; font-size: 28px; color: #fff;
+    box-shadow: 0 12px 34px rgba(82,112,245,.5); border: 1px solid rgba(255,255,255,.18);
+    transition: transform .25s ease, opacity .22s ease;
   }
   #ava-bubble:hover { transform: scale(1.08); }
   #ava-bubble .pulse { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(108,140,255,.5); animation: pulse 2.2s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(108,140,255,.5);} 70% { box-shadow: 0 0 0 18px rgba(108,140,255,0);} 100% { box-shadow: 0 0 0 0 rgba(108,140,255,0);} }
   #ava-panel {
-    position: fixed; bottom: 98px; right: 22px; z-index: 900;
-    width: 370px; max-width: calc(100vw - 44px); height: 520px; max-height: calc(100vh - 140px);
+    position: fixed; bottom: 20px; right: 20px; z-index: 950;
+    width: 370px; max-width: calc(100vw - 32px); height: 520px; max-height: calc(100vh - 40px);
     background: var(--bg-soft); border: 1px solid var(--border); border-radius: 20px;
-    display: none; flex-direction: column; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.6);
+    display: none; flex-direction: column; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.65);
   }
   #ava-panel.open { display: flex; }
+  body.hv-ava-open #ava-bubble,
+  body.hv-ava-open #ava-greeter { animation: none; opacity: 0 !important; pointer-events: none; transform: translateY(10px) scale(.92); }
+  body.hv-near-footer #ava-greeter { animation: none; opacity: 0 !important; pointer-events: none; transform: translateY(14px); }
   .ava-head { display: flex; align-items: center; gap: 12px; padding: 16px; background: linear-gradient(135deg, rgba(108,140,255,.18), rgba(155,108,255,.12)); border-bottom: 1px solid var(--border); }
-  .ava-head .av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-size: 20px; color: #fff; font-weight: 800; }
+  .ava-head .av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #5270f5, #8452f7); display: grid; place-items: center; font-size: 20px; color: #fff; font-weight: 800; flex-shrink: 0; }
   .ava-head .who { flex-grow: 1; }
   .ava-head .who b { font-size: 15px; display: block; }
   .ava-head .who span { font-size: 12px; color: var(--start); display: flex; align-items: center; gap: 5px; }
@@ -234,32 +245,34 @@
   .ava-body { flex-grow: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
   .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
   .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-  .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-bottom-right-radius: 4px; }
-  .ava-foot { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
-  .ava-foot input { flex-grow: 1; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 11px 16px; color: var(--text); font-size: 14px; outline: none; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #5270f5, #8452f7); color: #fff; border-bottom-right-radius: 4px; }
+  .ava-foot { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+  .ava-foot input { flex-grow: 1; min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 11px 16px; color: var(--text); font-size: 14px; outline: none; }
   .ava-foot input:focus { border-color: var(--accent); }
-  .ava-foot button { width: 44px; height: 44px; border-radius: 50%; border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+  .ava-foot button { width: 44px; height: 44px; border-radius: 50%; border: none; background: linear-gradient(135deg, #5270f5, #8452f7); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0; }
   .ava-note { font-size: 11px; color: var(--muted); text-align: center; padding: 0 12px 10px; }
   /* Ava configurator quick-action CTA */
   .ava-quick { padding: 10px 12px 4px; display: flex; }
-  .ava-quick button { width: 100%; min-height: 44px; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 6px 18px rgba(108,140,255,.35); transition: transform .15s ease, box-shadow .15s ease; }
-  .ava-quick button:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(108,140,255,.45); }
+  .ava-quick button { width: 100%; min-height: 44px; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, #5270f5, #8452f7); box-shadow: 0 6px 18px rgba(82,112,245,.35); transition: transform .15s ease, box-shadow .15s ease; }
+  .ava-quick button:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(82,112,245,.45); }
   .msg.bot a.ava-cfg-link { color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
+  @media (max-width: 1120px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 13px; }
+  }
+  @media (max-width: 960px) {
+    .nav-links { position: fixed; top: 66px; left: 0; right: 0; flex-direction: column; background: var(--bg-soft); border-bottom: 1px solid var(--border); padding: 20px 24px; gap: 16px; display: none; z-index: 499; }
+    .nav-links.show { display: flex; }
+    .burger { display: block; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .prices { grid-template-columns: repeat(2, 1fr); }
     .contact-grid { grid-template-columns: 1fr; }
   }
-  @media (max-width: 700px) {
-    .nav-links { position: fixed; top: 66px; left: 0; right: 0; flex-direction: column; background: var(--bg-soft); border-bottom: 1px solid var(--border); padding: 20px 24px; gap: 16px; display: none; }
-    .nav-links.show { display: flex; }
-    .burger { display: block; }
-  }
   @media (max-width: 560px) {
-    .carousel { height: 560px; }
-    .card { width: 280px; height: 460px; margin: -230px 0 0 -140px; }
+    .carousel { height: 530px; }
+    .card { width: min(280px, calc(100vw - 44px)); height: 420px; margin: -210px 0 0 calc(min(280px, calc(100vw - 44px)) / -2); }
     .prices { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
   }
@@ -267,16 +280,17 @@
 <!-- HYVENTA-ENHANCEMENTS:START -->
 <style id="hv-enhance-css">
 /* ===== Hyventa enhancements (Ava greeter, cookie bar, voice) ===== */
-#ava-greeter{position:fixed;right:104px;bottom:14px;z-index:70;width:132px;cursor:pointer;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45));transition:transform .25s ease;animation:greetIn .6s ease both}
+#ava-greeter{position:fixed;right:96px;bottom:8px;z-index:890;width:108px;cursor:pointer;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45));transition:transform .25s ease,opacity .22s ease;animation:greetIn .6s ease both}
 #ava-greeter:hover{transform:translateY(-6px) scale(1.03)}
 #ava-greeter img{width:100%;height:auto;display:block;pointer-events:none;position:relative;z-index:1;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
-#ava-greeter .bubble-tip{position:absolute;top:-26px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#0b0b12;font-size:12px;font-weight:600;padding:6px 10px;border-radius:12px;white-space:nowrap;border:1px solid rgba(255,255,255,.6);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#ava-greeter .bubble-tip{position:absolute;top:-30px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(14,19,38,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#eef2ff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:12px;white-space:nowrap;border:1px solid rgba(108,140,255,.55);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 #ava-greeter.hide{display:none}
 @keyframes greetIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){#ava-greeter{width:96px;bottom:12px;right:84px}#ava-bubble{bottom:120px;right:18px}}
+@media(max-width:640px){#ava-greeter{display:none !important}#ava-bubble{bottom:16px;right:16px;width:54px;height:54px;font-size:24px}#ava-panel{bottom:12px;right:12px;width:calc(100vw - 24px);max-width:calc(100vw - 24px);height:min(520px,calc(100vh - 24px));max-height:calc(100vh - 24px)}}
 
 /* Ava face in chat header */
-.ava-head-face{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top center;margin-right:8px;border:2px solid rgba(255,255,255,.25);vertical-align:middle}
+.ava-head-face{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid rgba(108,140,255,.55);flex-shrink:0}
+.ava-head-has-face .av{display:none}
 
 /* Voice mic button */
 #ava-mic{border:none;background:transparent;cursor:pointer;font-size:18px;line-height:1;padding:0 8px;opacity:.8;transition:opacity .2s,transform .2s}
@@ -342,11 +356,11 @@
 .hv-profile-btn:hover{background:rgba(255,255,255,.12)}
 
 /* Profile modal */
-#hv-modal{position:fixed;inset:0;z-index:120;background:rgba(6,6,12,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}
+#hv-modal{position:fixed;inset:0;z-index:2000;background:rgba(6,6,12,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}
 #hv-modal.show{opacity:1}
-.hv-modal-card{background:#14141c;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:20px;max-width:640px;width:100%;max-height:88vh;overflow:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.hv-modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;z-index:2}
-.hv-modal-hero{display:flex;align-items:center;gap:16px;padding:24px;background:linear-gradient(135deg,rgba(109,94,252,.28),rgba(155,107,255,.06));border-bottom:1px solid var(--border,rgba(255,255,255,.1))}
+.hv-modal-card{background:#131828;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:20px;max-width:640px;width:100%;max-height:88vh;overflow:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.hv-modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.hv-modal-hero{display:flex;align-items:center;gap:16px;padding:24px;background:linear-gradient(135deg,#252f59,#18203d);border-bottom:1px solid var(--border,rgba(255,255,255,.1))}
 .hv-modal-hero img{width:88px;height:88px;border-radius:16px;object-fit:cover;object-position:top center;border:2px solid rgba(255,255,255,.15);background:#222}
 .hv-modal-hero h3{margin:0;font-size:24px;color:#fff}
 .hv-modal-role{color:#b9a8ff;font-size:14px;font-weight:600;margin-top:2px}
@@ -422,7 +436,7 @@
 <!-- HYVENTA-V3:END -->
 <!-- HYVENTA-V4:START -->
 <style id="hv-v4-css">
-.hv-hero-v4{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;text-align:left;position:relative;padding:82px 0 58px;overflow:visible}
+.hv-hero-v4{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;text-align:left;position:relative;padding:82px 24px 58px;overflow:visible}
 .hv-hero-v4::before{content:"";position:absolute;left:50%;top:-6%;width:126%;height:150%;transform:translateX(-50%);background:radial-gradient(660px 420px at 74% 42%,rgba(108,140,255,.16),transparent 66%),radial-gradient(520px 360px at 20% 74%,rgba(155,108,255,.12),transparent 70%);pointer-events:none;z-index:0}
 .hv-hero-v4 .hv-hero-left{text-align:left;position:relative;z-index:2}
 .hv-hero-v4 .eyebrow{margin-bottom:20px}
@@ -448,7 +462,7 @@
 .hv-hero-img{position:relative;z-index:3;max-width:100%;max-height:540px;object-fit:contain;filter:drop-shadow(0 24px 70px rgba(108,140,255,.42))}
 .hv-hero-visual.hv-noimg .hv-hero-planet{width:238px;height:238px}
 @media(prefers-reduced-motion:reduce){.hv-hero-orbit,.hv-hero-planet,.hv-hero-particles i{animation:none}}
-@media(max-width:860px){.hv-hero-v4{grid-template-columns:1fr;text-align:center;padding:48px 0 32px}.hv-hero-v4 .hv-hero-left{text-align:center}.hv-hero-v4 h1{text-align:center}.hv-hero-v4 .sub{margin-left:auto;margin-right:auto}.hv-hero-v4 .hero-actions,.hv-hero-v4 .points{justify-content:center}.hv-hero-visual{min-height:340px}.hv-hero-img{max-height:320px}.hv-o3{width:380px;height:380px}.hv-o2{width:300px;height:300px}.hv-o1{width:220px;height:220px}.hv-hero-planet,.hv-hero-visual.hv-noimg .hv-hero-planet{width:180px;height:180px}}
+@media(max-width:860px){.hv-hero-v4{grid-template-columns:1fr;text-align:center;padding:48px 24px 32px}.hv-hero-v4 .hv-hero-left{text-align:center}.hv-hero-v4 h1{text-align:center}.hv-hero-v4 .sub{margin-left:auto;margin-right:auto}.hv-hero-v4 .hero-actions,.hv-hero-v4 .points{justify-content:center}.hv-hero-visual{min-height:340px}.hv-hero-img{max-height:320px}.hv-o3{width:380px;height:380px}.hv-o2{width:300px;height:300px}.hv-o1{width:220px;height:220px}.hv-hero-planet,.hv-hero-visual.hv-noimg .hv-hero-planet{width:180px;height:180px}}
 </style>
 <!-- HYVENTA-V4:END -->
 <script type="application/ld+json">
@@ -1083,12 +1097,18 @@ const FAQ = {
 };
 
 /* ============ State + render ============ */
-let LANG = (navigator.language || "en").slice(0,2);
+let LANG = "en";
+try {
+  const _saved = localStorage.getItem("hyventa_lang") || localStorage.getItem("hv_lang");
+  LANG = (_saved || navigator.language || "en").slice(0,2);
+} catch (e) {
+  LANG = (navigator.language || "en").slice(0,2);
+}
 if (!I18N[LANG]) LANG = "en";
 
-
-const HIRE = { en: "Hire", es: "Contratar", uk: "Найняти" };
-const MORE = { en: "More about", es: "Más sobre", uk: "Детальніше про" };
+const HIRE = { en: "Hire", es: "Contratar", uk: "Найняти", de: "Beauftragen" };
+const MORE = { en: "More about", es: "Más sobre", uk: "Детальніше про", de: "Mehr über" };
+function hireLabel(name) { return LANG === "de" ? (name + " beauftragen") : ((HIRE[LANG] || HIRE.en) + " " + name); }
 
 /* ===== German overlay (DE) ===== */
 const AGENT_DE = {
@@ -1145,11 +1165,8 @@ FAQ.de = [
   ["Sind meine Daten sicher?", "Ihre Daten bleiben in Ihrem Workspace. Wir nutzen Business-KI-Anbieter, die nicht mit Ihren Daten trainieren; eine Löschung ist jederzeit möglich. Siehe Datenschutzerklärung."],
   ["Brauche ich technische Kenntnisse?", "Nein. Wir richten alles für Sie ein und verbinden es mit Ihren Kanälen. Sie sehen einfach zu, wie es läuft."]
 ];
-MORE.de = "Mehr über";
-HIRE.de = "Beauftragen";
-/* ===== end German overlay ===== */
-const TIER_LABEL = { en: { s: "STANDARD", a: "ADVANCED" }, es: { s: "ESTÁNDAR", a: "AVANZADO" }, uk: { s: "СТАНДАРТ", a: "РОЗШИРЕНИЙ" } };
-function tierText(t) { var m = TIER_LABEL[LANG] || TIER_LABEL.en; return t === "CUSTOM" ? m.a : m.s; }
+const TIER_LABEL = { en: { s: "STANDARD", a: "ADVANCED" }, es: { s: "ESTÁNDAR", a: "AVANZADO" }, uk: { s: "СТАНДАРТ", a: "РОЗШИРЕНИЙ" }, de: { s: "STANDARD", a: "ERWEITERT" } };
+function tierText(t) { var m = TIER_LABEL[LANG] || TIER_LABEL.en; return (t === "PRO" || t === "CUSTOM") ? m.a : m.s; }
 
 const stage  = document.getElementById('stage');
 const dotsEl = document.getElementById('dots');
@@ -1184,20 +1201,21 @@ const dots = agents.map(function (a, i) {
 
 function renderCarousel() {
   const n = agents.length;
+  const mobile = window.innerWidth <= 640;
   cards.forEach(function (el, i) {
     let off = i - current;
     if (off >  n / 2) off -= n;
     if (off < -n / 2) off += n;
     const abs = Math.abs(off);
-    const x = off === 0 ? 0 : (off * 260 + Math.sign(off) * 210);
+    const x = off === 0 ? 0 : (mobile ? off * 220 : (off * 260 + Math.sign(off) * 210));
     const scale = Math.max(0.55, 1 - abs * 0.16);
     const rot = off === 0 ? 0 : (off < 0 ? 32 : -32);
     const depth = -abs * 220;
-    const opacity = abs > 3 ? 0 : 1 - abs * 0.22;
+    const opacity = mobile ? (abs > 1 ? 0 : 1 - abs * 0.45) : (abs > 3 ? 0 : 1 - abs * 0.22);
     el.style.transform = 'translateX(' + x + 'px) translateZ(' + depth + 'px) rotateY(' + rot + 'deg) scale(' + scale + ')';
     el.style.opacity = opacity;
     el.style.zIndex = String(100 - abs);
-    el.style.pointerEvents = abs > 3 ? 'none' : 'auto';
+    el.style.pointerEvents = (mobile ? abs > 1 : abs > 3) ? 'none' : 'auto';
     el.classList.toggle('active', off === 0);
     el.querySelector('[data-role]').textContent = (agents[i].role[LANG] || agents[i].role.en);
     var _tb = el.querySelector('.portrait .tier'); if (_tb) { _tb.textContent = tierText(agents[i].tier); }
@@ -1215,7 +1233,7 @@ function renderCarousel() {
           '<ul class="hv-ai-benefits">' + _ch + '</ul>' +
           '<div class="hv-ai-actions">' +
             '<button type="button" class="hv-more-cta">' + (MORE[LANG] || MORE.en) + ' ' + _a.name + '</button>' +
-            '<a class="hv-ai-cta" href="#contact">' + (HIRE[LANG] || HIRE.en) + ' ' + _a.name + '</a>' +
+            '<a class="hv-ai-cta" href="#contact">' + hireLabel(_a.name) + '</a>' +
           '</div>';
         var _mb = _info.querySelector('.hv-more-cta');
         if (_mb) { _mb.addEventListener('click', function (ev) { ev.stopPropagation(); if (typeof openProfile === 'function') { openProfile(_a.file); } }); }
@@ -1239,15 +1257,24 @@ document.addEventListener('keydown', function(e){ if(e.key==='ArrowRight')next()
 let sx=null; const carousel=document.querySelector('.carousel');
 carousel.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
 carousel.addEventListener('touchend',function(e){ if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){dx<0?next():prev();} sx=null; },{passive:true});
+let _hvResizeT=null; window.addEventListener('resize', function(){ clearTimeout(_hvResizeT); _hvResizeT=setTimeout(renderCarousel, 120); });
 
 /* ============ Contact: preselect hired AI employee ============ */
+function localizeContactSelect(lang) {
+  var sel = document.getElementById('hv-contact-agent');
+  if(!sel) return;
+  var phMap = {en:'Select an AI employee',es:'Elige un empleado de IA',uk:'Оберіть AI-співробітника',de:'AI-Mitarbeiter auswählen'};
+  var nsMap = {en:'Not sure — help me choose',es:'No estoy seguro — ayúdame a elegir',uk:'Не впевнений — допоможіть обрати',de:'Noch unsicher — helfen Sie mir bei der Auswahl'};
+  if(sel.options[0] && sel.options[0].value==='') sel.options[0].textContent = phMap[lang] || phMap.en;
+  if(sel.options[1] && sel.options[1].value==='unsure') sel.options[1].textContent = nsMap[lang] || nsMap.en;
+}
 (function(){
   var sel = document.getElementById('hv-contact-agent');
   if(!sel) return;
-  var _phTxt=({en:'Select an AI employee',es:'Elige un empleado de IA',uk:'Оберіть AI-співробітника'}[(typeof LANG!=='undefined'?LANG:'en')]||'Select an AI employee');
-  var _ph=document.createElement('option'); _ph.value=''; _ph.textContent=_phTxt; _ph.disabled=true; _ph.selected=true; sel.appendChild(_ph);
-  var _nsTxt=({en:'Not sure — help me choose',es:'No estoy seguro — ayúdame a elegir',uk:'Не впевнений — допоможіть обрати'}[(typeof LANG!=='undefined'?LANG:'en')]||'Not sure — help me choose'); var _ns=document.createElement('option'); _ns.value='unsure'; _ns.textContent=_nsTxt; sel.appendChild(_ns);
+  var _ph=document.createElement('option'); _ph.value=''; _ph.disabled=true; _ph.selected=true; sel.appendChild(_ph);
+  var _ns=document.createElement('option'); _ns.value='unsure'; sel.appendChild(_ns);
   agents.forEach(function(a){ var o=document.createElement('option'); o.value=a.name; o.textContent=a.name; sel.appendChild(o); });
+  localizeContactSelect(LANG);
   function pick(name){ sel.value=name; sel.classList.add('hv-picked'); setTimeout(function(){ sel.classList.remove('hv-picked'); }, 1600); }
   document.addEventListener('click', function(e){
     var cta = e.target && e.target.closest ? e.target.closest('.hv-ai-cta') : null;
@@ -1263,6 +1290,7 @@ function renderFAQ() {
 }
 
 function applyLang(lang) {
+  if (!I18N[lang]) lang = "en";
   LANG = lang;
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -1276,12 +1304,14 @@ function applyLang(lang) {
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
+  localizeContactSelect(lang);
   renderCarousel();
   renderFAQ();
   if(typeof localizeDemo==='function') localizeDemo(lang);
   if(typeof localizeTrust==='function') localizeTrust(lang);
   if(typeof localizeRoi==='function') localizeRoi(lang);
   if(typeof window.localizeConfigurator==='function') window.localizeConfigurator(lang);
+  if(typeof window.hvSyncEnhanceLang==='function') window.hvSyncEnhanceLang(lang);
   // reset Ava greeting if empty
   const body = document.getElementById('ava-body');
   if (body && body.getAttribute('data-fresh') !== 'no') {
@@ -1290,7 +1320,11 @@ function applyLang(lang) {
 }
 
 document.querySelectorAll('.lang button').forEach(function (b) {
-  b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  b.addEventListener('click', function () {
+    const nextLang = b.getAttribute('data-lang');
+    try { localStorage.setItem('hyventa_lang', nextLang); localStorage.setItem('hv_lang', nextLang); } catch (e) {}
+    applyLang(nextLang);
+  });
 });
 
 /* ============ Nav burger ============ */
@@ -1311,11 +1345,15 @@ const avaInput=document.getElementById('ava-input');
 const avaSend =document.getElementById('ava-send');
 const sessionId = 'web-' + Math.random().toString(36).slice(2) + Date.now();
 
+function syncAvaOpenState() {
+  document.body.classList.toggle('hv-ava-open', panel.classList.contains('open'));
+}
 bubble.addEventListener('click', function () {
   panel.classList.toggle('open');
+  syncAvaOpenState();
   if (panel.classList.contains('open')) avaInput.focus();
 });
-document.getElementById('ava-close').addEventListener('click', function () { panel.classList.remove('open'); });
+document.getElementById('ava-close').addEventListener('click', function () { panel.classList.remove('open'); syncAvaOpenState(); });
 
 function addMsg(text, who) {
   const m = document.createElement('div');
@@ -1330,6 +1368,7 @@ function addMsg(text, who) {
 // Real, non-LLM-dependent navigation to the Configurator
 function goConfigurator() {
   panel.classList.remove('open');
+  syncAvaOpenState();
   const el = document.getElementById('configurator');
   if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else { location.hash = '#configurator'; }
@@ -1338,7 +1377,7 @@ function avaEsc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
 // Where Ava mentions the Configurator in text, render it as a clickable link (safe, escaped)
 function avaLinkifyCfg(text) {
   const safe = avaEsc(text);
-  const rx = /(#configurator|Configurador|Configurator|\u041a\u043e\u043d\u0444\u0456\u0433\u0443\u0440\u0430\u0442\u043e\u0440)/gi;
+  const rx = /(#configurator|Configurador|Configurator|Konfigurator|\u041a\u043e\u043d\u0444\u0456\u0433\u0443\u0440\u0430\u0442\u043e\u0440)/gi;
   return safe.replace(rx, function (m) { return '<a href="#configurator" class="ava-cfg-link">' + m + '</a>'; });
 }
 function setBotText(el, text) { el.innerHTML = avaLinkifyCfg(text); }
@@ -1351,7 +1390,8 @@ async function sendToAva(text) {
     // Fallback until webhook is connected
     const fb = { en:"Thanks! I'm not connected to the live brain yet — meanwhile, email hellohyventa@gmail.com or get started from the Pricing section.",
                  es:"¡Gracias! Aún no estoy conectada al cerebro en vivo — mientras tanto, escribe a hellohyventa@gmail.com o empieza desde la sección de Precios.",
-                 uk:"Дякую! Я ще не підключена до живого мозку — а поки напишіть на hellohyventa@gmail.com або почніть у розділі Тарифи." };
+                 uk:"Дякую! Я ще не підключена до живого мозку — а поки напишіть на hellohyventa@gmail.com або почніть у розділі Тарифи.",
+                 de:"Danke! Ich bin gerade nicht mit dem Live-System verbunden — schreiben Sie gern an hellohyventa@gmail.com oder starten Sie im Bereich Preise." };
     setTimeout(function(){ setBotText(typing, (fb[LANG] || fb.en)); }, 500);
     return;
   }
@@ -1363,9 +1403,11 @@ async function sendToAva(text) {
     const data = await res.json();
     setBotText(typing, data.output || data.reply || data.text || JSON.stringify(data));
   } catch (e) {
-    typing.textContent = { en:"Connection issue — please try again or email hellohyventa@gmail.com.",
-                           es:"Problema de conexión — inténtalo de nuevo o escribe a hellohyventa@gmail.com.",
-                           uk:"Проблема зʼєднання — спробуйте ще раз або напишіть на hellohyventa@gmail.com." }[LANG];
+    const er = { en:"Connection issue — please try again or email hellohyventa@gmail.com.",
+                 es:"Problema de conexión — inténtalo de nuevo o escribe a hellohyventa@gmail.com.",
+                 uk:"Проблема зʼєднання — спробуйте ще раз або напишіть на hellohyventa@gmail.com.",
+                 de:"Verbindungsproblem — bitte versuchen Sie es erneut oder schreiben Sie an hellohyventa@gmail.com." };
+    typing.textContent = er[LANG] || er.en;
   }
 }
 avaSend.addEventListener('click', function () { const t=avaInput.value.trim(); if(t) sendToAva(t); });
@@ -1392,9 +1434,11 @@ go(0);
     es: { tip:"¡Hola! Soy Ava 👋", ck:"Usamos cookies para el funcionamiento del sitio y mejorar tu experiencia. Consulta nuestra",
           ckl:"Política de Cookies", acc:"Aceptar", dec:"Rechazar", mic:"Entrada de voz" },
     uk: { tip:"Привіт! Я Ava 👋", ck:"Ми використовуємо cookie для роботи сайту та покращення досвіду. Див. нашу",
-          ckl:"Політику Cookie", acc:"Прийняти", dec:"Відхилити", mic:"Голосовий ввід" }
+          ckl:"Політику Cookie", acc:"Прийняти", dec:"Відхилити", mic:"Голосовий ввід" },
+    de: { tip:"Hallo! Ich bin Ava 👋", ck:"Wir verwenden Cookies für den Betrieb dieser Website und ein besseres Erlebnis. Siehe unsere",
+          ckl:"Cookie-Richtlinie", acc:"Akzeptieren", dec:"Ablehnen", mic:"Spracheingabe" }
   };
-  function lang(){ var l=(document.documentElement.lang||localStorage.getItem("hv_lang")||"en").slice(0,2); return T[l]?l:"en"; }
+  function lang(){ var l=(document.documentElement.lang||localStorage.getItem("hyventa_lang")||localStorage.getItem("hv_lang")||"en").slice(0,2); return T[l]?l:"en"; }
   function t(k){ return T[lang()][k]; }
 
   function el(html){ var d=document.createElement("div"); d.innerHTML=html.trim(); return d.firstChild; }
@@ -1408,19 +1452,55 @@ go(0);
       document.body.appendChild(g);
       var tip=g.querySelector("#ava-tip"); if(tip) tip.textContent=t("tip");
       function openAva(){
+        var panel=document.getElementById("ava-panel");
         var bubble=document.getElementById("ava-bubble")||document.querySelector(".ava-bubble,[data-ava-open]");
-        if(bubble){ bubble.click(); } 
-        var panel=document.getElementById("ava-panel"); if(panel) panel.classList.add("open");
+        if(panel && !panel.classList.contains("open") && bubble){ bubble.click(); }
+        else if(panel){ panel.classList.add("open"); document.body.classList.add("hv-ava-open"); }
         var inp=document.getElementById("ava-input"); if(inp) inp.focus();
       }
       g.addEventListener("click", openAva);
       g.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" ") openAva(); });
+    }
+    var footerEl = document.querySelector("footer.site");
+    if(footerEl && "IntersectionObserver" in window){
+      try{
+        new IntersectionObserver(function(entries){
+          document.body.classList.toggle("hv-near-footer", !!(entries[0] && entries[0].isIntersecting));
+        }, { threshold: 0.08 }).observe(footerEl);
+      }catch(e){}
+    }
+    function syncEnhanceLang(forcedLang){
+      var cur = (forcedLang && T[forcedLang]) ? forcedLang : lang();
+      var tp=document.getElementById("ava-tip"); if(tp) tp.textContent=T[cur].tip;
+      var mc=document.getElementById("ava-mic"); if(mc){ mc.title=T[cur].mic; mc.setAttribute("aria-label",T[cur].mic); }
+      var cb=document.getElementById("cookie-bar");
+      if(cb){
+        var x;
+        if(x=cb.querySelector("#ck-text")) x.textContent=T[cur].ck;
+        if(x=cb.querySelector("#ck-link")) x.textContent=T[cur].ckl;
+        if(x=cb.querySelector("#ck-accept")) x.textContent=T[cur].acc;
+        if(x=cb.querySelector("#ck-decline")) x.textContent=T[cur].dec;
+      }
+    }
+    window.hvSyncEnhanceLang = syncEnhanceLang;
+
+    // ---- Cookie bar ----
+    if(!localStorage.getItem("hv_cookie") && !document.getElementById("cookie-bar")){
+      var bar=el('<div id="cookie-bar" role="dialog" aria-live="polite"><p><span id="ck-text"></span> <a href="/cookie" id="ck-link"></a>.</p><div class="ck-actions"><button class="ck-accept" id="ck-accept"></button><button class="ck-decline" id="ck-decline"></button></div></div>');
+      document.body.appendChild(bar);
+      document.body.classList.add("hv-cookie-shown");
+      syncEnhanceLang();
+      requestAnimationFrame(function(){ bar.classList.add("show"); });
+      function decide(v){ localStorage.setItem("hv_cookie",v); document.body.classList.remove("hv-cookie-shown"); bar.classList.remove("show"); setTimeout(function(){bar.remove();},300); }
+      bar.querySelector("#ck-accept").addEventListener("click",function(){decide("accepted");});
+      bar.querySelector("#ck-decline").addEventListener("click",function(){decide("declined");});
     }
 
     // ---- Ava face in chat header ----
     var head = document.querySelector("#ava-panel .ava-head, #ava-panel header, .ava-header");
     if(head && !head.querySelector(".ava-head-face")){
       var face=el('<img class="ava-head-face" src="images/ava.png" srcset="images/ava.webp" alt="Ava">');
+      head.classList.add("ava-head-has-face");
       head.insertBefore(face, head.firstChild);
     }
 
@@ -1432,7 +1512,7 @@ go(0);
       if(sendBtn && sendBtn.parentNode){ sendBtn.parentNode.insertBefore(mic, sendBtn); }
       else if(avaInput.parentNode){ avaInput.parentNode.appendChild(mic); }
       var rec=new SR(); rec.interimResults=false; rec.maxAlternatives=1; var listening=false;
-      var langMap={en:"en-US",es:"es-ES",uk:"uk-UA"};
+      var langMap={en:"en-US",es:"es-ES",uk:"uk-UA",de:"de-DE"};
       mic.addEventListener("click", function(){
         if(listening){ rec.stop(); return; }
         rec.lang=langMap[lang()]||"en-US";
@@ -1446,21 +1526,6 @@ go(0);
         avaInput.value=(avaInput.value?avaInput.value+" ":"")+txt;
         avaInput.focus();
       };
-    }
-
-    // ---- Cookie bar ----
-    if(!localStorage.getItem("hv_cookie") && !document.getElementById("cookie-bar")){
-      var bar=el('<div id="cookie-bar" role="dialog" aria-live="polite"><p><span id="ck-text"></span> <a href="/cookie" id="ck-link"></a>.</p><div class="ck-actions"><button class="ck-accept" id="ck-accept"></button><button class="ck-decline" id="ck-decline"></button></div></div>');
-      document.body.appendChild(bar);
-      bar.querySelector("#ck-text").textContent=t("ck");
-      bar.querySelector("#ck-link").textContent=t("ckl");
-      bar.querySelector("#ck-accept").textContent=t("acc");
-      bar.querySelector("#ck-decline").textContent=t("dec");
-      requestAnimationFrame(function(){ bar.classList.add("show"); });
-      function decide(v){ localStorage.setItem("hv_cookie",v); bar.classList.remove("show"); setTimeout(function(){bar.remove();},300); }
-      bar.querySelector("#ck-accept").addEventListener("click",function(){decide("accepted");});
-      bar.querySelector("#ck-decline").addEventListener("click",function(){decide("declined");});
-      document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ var cb=document.getElementById("cookie-bar"); if(!cb) return; var x; if(x=cb.querySelector("#ck-text")) x.textContent=t("ck"); if(x=cb.querySelector("#ck-link")) x.textContent=t("ckl"); if(x=cb.querySelector("#ck-accept")) x.textContent=t("acc"); if(x=cb.querySelector("#ck-decline")) x.textContent=t("dec"); },0); }); });
     }
 
   });
@@ -1531,10 +1596,19 @@ go(0);
       boris_status:"AI-бізнес-аналітик · онлайн", boris_ph:"Запитайте про зростання, ринок, аналіз…",
       boris_note:"Борис — AI-асистент. За потреби зʼєднає вас із людиною.",
       boris_hi:"Привіт, я Борис, ваш AI-бізнес-аналітик. Розкажіть про вашу компанію — і я запропоную ідеї зростання та відповідних AI-співробітників.",
-      boris_err:"Проблема зʼєднання — спробуйте ще раз або напишіть на hellohyventa@gmail.com." }
+      boris_err:"Проблема зʼєднання — спробуйте ще раз або напишіть на hellohyventa@gmail.com." },
+    de:{ slogan:"Bringen Sie Ihr Unternehmen aufs nächste Level.",
+      view_profile:"Profil ansehen",
+      profile_examples:"Arbeitsbeispiele", profile_how:"So funktioniert's", profile_hire:"Beauftragen", profile_ask:"Ava fragen", profile_close:"Schließen",
+      get_estimate:"Individuelle Kostenschätzung",
+      prof_do:"Was er übernimmt", prof_provide:"Was Sie bereitstellen", prof_deliver:"Was er liefert",
+      boris_status:"AI-Business-Analyst · online", boris_ph:"Fragen Sie zu Wachstum, Markt, Analyse…",
+      boris_note:"Boris ist ein AI-Assistent. Bei Bedarf verbindet er Sie mit einem Menschen.",
+      boris_hi:"Hallo, ich bin Boris, Ihr AI-Business-Analyst. Erzählen Sie mir von Ihrem Unternehmen — ich schlage passende Wachstumshebel und AI-Mitarbeiter vor.",
+      boris_err:"Verbindungsproblem — bitte versuchen Sie es erneut oder schreiben Sie an hellohyventa@gmail.com." }
   };
 
-  function lang(){ var l=(document.documentElement.lang||localStorage.getItem("hv_lang")||"en").slice(0,2); return L[l]?l:"en"; }
+  function lang(){ var l=(document.documentElement.lang||localStorage.getItem("hyventa_lang")||localStorage.getItem("hv_lang")||"en").slice(0,2); return L[l]?l:"en"; }
   function t(k){ var d=L[lang()]; return (d&&d[k]!==undefined)?d[k]:L.en[k]; }
   function el(h){ var d=document.createElement("div"); d.innerHTML=h.trim(); return d.firstChild; }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -1665,14 +1739,31 @@ go(0);
         uk:["Текст або голосове повідомлення для перекладу","Цільова мова, коли потрібно"]} }
   };
 
+  var P_DE = {
+    stella: { role:"AI-Stylist", article:"Stella verwandelt ein einzelnes Kleidungsfoto in ein einsatzfertiges Produktbild. Kunden laden das Kleidungsstück über ein Webformular hoch und Stella zeigt es an einem Model von vorn und hinten — ideal für Onlineshops, Lookbooks und Marktplätze.", examples:["Verwandelte ein Flatlay-Kleidfoto in unter einer Minute in ein Model-Bild","Erstellte Vorder- und Rückansichten für ein Marktplatz-Listing","Generierte Model-Visuals für ein komplettes Outfit"], how:["Kunde lädt Kleidungsfoto per Webformular hoch","Stella generiert das Kleidungsstück an einem Model","Liefert Vorder- und Rückansicht per E-Mail"] },
+    sarah: { role:"AI-Vertriebsmanager", article:"Sarah betreut Ihre eingehenden Leads rund um die Uhr. Sie begrüßt jeden Besucher, stellt passende Qualifizierungsfragen, bewertet das Kaufinteresse und übergibt heiße Leads direkt an Ihr Team — damit keine Anfrage verloren geht.", examples:["Qualifizierte über Nacht 40 Website-Leads und markierte 6 als heiß","Buchung einer Produktdemo direkt aus dem Chat","Übergab einen neuen Lead samt Kontext ans CRM"], how:["Chattet mit Besuchern und stellt Qualifizierungsfragen","Bewertet die Kaufabsicht und speichert den Lead im CRM","Benachrichtigt sofort einen Menschen bei heißen Leads"] },
+    emma: { role:"AI-Empfang", article:"Emma ist der Empfang, der nie einen Anruf oder Termin verpasst. Sie begrüßt Besucher, beantwortet häufige Fragen, plant Beratungen und erfasst jeden Kontakt automatisch — Tag und Nacht.", examples:["Buchung von 3 Beratungen außerhalb der Geschäftszeiten","Sofortige Beantwortung von Fragen zu Preisen und Öffnungszeiten","Automatische Erfassung jedes neuen Kontakts inkl. Quelle"], how:["Begrüßt Besucher und beantwortet FAQs","Trägt Beratungstermine in Ihren Kalender ein","Protokolliert jeden Kontakt automatisch"] },
+    olivia: { role:"AI-Terminplaner", article:"Olivia verwandelt Website-Interesse in echte Termine in Ihrem Kalender. Sie qualifiziert jeden Besucher, erfasst den Wunschtermin und bestätigt die Buchung — so füllt sich Ihre Pipeline automatisch.", examples:["Wandelte einen zufälligen Besucher in ein gebuchtes Sales-Gespräch","Erfasste Zeitzonen und Terminfenster automatisch","Versendete Erinnerungen und senkte No-Shows"], how:["Qualifiziert das Interesse des Besuchers","Erfasst den gewünschten Terminslot","Bestätigt und bucht das Meeting"] },
+    alex: { role:"AI-Support-Agent", article:"Alex übernimmt den Support, damit sich Ihr Team nur um das Wesentliche kümmert. Er sortiert eingehende Tickets, entwirft präzise Antworten aus Ihrer Wissensdatenbank und eskaliert dringende Fälle automatisch an einen Menschen.", examples:["Löste eine Passwort-Zurücksetzung komplett selbstständig","Erstellte einen Erstattungs-Entwurf zur Freigabe durch das Team","Eskalierte eine Störungsmeldung sofort an den Bereitschaftsdienst"], how:["Triagiert jedes eingehende Ticket","Entwirft eine Antwort aus Ihrer Wissensdatenbank","Eskaliert dringende Fälle an einen Menschen"] },
+    max: { role:"AI-Wissensassistent", article:"Max ist Ihre Wissensdatenbank, die direkt antwortet. Er nutzt ausschließlich Ihre freigegebenen Unternehmensdokumente, merkt sich Fakten pro Nutzer und erfindet nichts hinzu — perfekt für wissensintensive Teams.", examples:["Beantwortete eine Richtlinienfrage mit genauer Quellenangabe","Merkte sich den Tarif eines Kunden über mehrere Chats","Lehnte Antworten außerhalb der Wissensdatenbank sauber ab"], how:["Liest ausschließlich Ihre freigegebenen Dokumente","Merkt sich Fakten je Nutzer","Antwortet fundiert mit Quellenbezug"] },
+    daniel: { role:"AI-Recruiter", article:"Daniel prüft jeden Bewerber in Sekunden und erstellt eine Shortlist der besten Profile. Er bewertet anhand Ihrer Kriterien und ordnet Kandidaten nach Shortlist, Prüfung oder Absage — ohne Engpässe im Recruiting.", examples:["Prüfte 120 Bewerbungen und wählte 9 Favoriten aus","Bewertete Kandidaten anhand der Muss-Kriterien","Sendete eine höfliche Absage mit Feedback"], how:["Liest jede eingehende Bewerbung","Bewertet die Passung anhand Ihrer Kriterien","Routet nach Shortlist / Prüfung / abgelehnt"] },
+    boris: { role:"AI-Business-Analyst", article:"Boris liefert Business-Analysen und Marktrecherche auf Abruf. Er untersucht ein Unternehmen oder eine Website per Live-Websuche und erstellt einen klaren Analysebericht mit Wachstumsempfehlungen.", examples:["Analysierte eine Wettbewerber-Website und fasste Lücken zusammen","Schlug 3 Wachstumsideen mit passenden AI-Mitarbeitern vor","Erstellte eine kompakte Marktübersicht für eine Nische"], how:["Recherchiert Ihr Unternehmen oder Ihre Website","Führt eine Live-Websuche durch","Liefert eine Analyse mit konkreten Empfehlungen"] },
+    sophia: { role:"AI-Marketing-Manager", article:"Sophia füllt Ihren Redaktionsplan jeden Morgen automatisch. Sie erstellt täglich passende Content-Ideen im Stil Ihrer Marke und trägt sie direkt in Ihren Plan ein.", examples:["Erstellte über Nacht Content-Ideen für eine ganze Woche","Füllte den Redaktionsplan mit Themenkampagnen","Passte Themenvorschläge an eine saisonale Aktion an"], how:["Generiert täglich markengerechte Content-Ideen","Strukturiert sie im Redaktionsplan","Hält Ihre Content-Pipeline automatisch voll"] },
+    leo: { role:"AI-Designer", article:"Leo ist Ihr Inhouse-Designer, dem nie die Ideen ausgehen. Er erzeugt Vektor- und Stock-Grafiken über eine komplette Produktionspipeline — einsatzfertige Visuals auf Abruf.", examples:["Erstellte ein Set aus Social-Media-Grafiken","Generierte Vektor-Icons für eine Landingpage","Lieferte Stock-Illustrationen für eine Kampagne"], how:["Übernimmt Ihr Briefing oder Thema","Startet die komplette Grafik-Pipeline","Liefert gebrauchsfertige Grafiken"] },
+    vera: { role:"AI-Videoproduzent", article:"Vera begleitet Sie vom Prompt bis zum fertigen Video. Sie produziert Stock-Videos und Mini-Serien von Anfang bis Ende — ideal für Content-Studios und Performance-Teams.", examples:["Produzierte ein 30-Sekunden-Promo aus einem Prompt","Erstellte eine Mini-Serie aus Produktclips","Renderte Stock-Material für eine Werbekampagne"], how:["Nimmt Ihren Prompt oder Ihr Skript entgegen","Produziert das Video komplett durch","Liefert fertige Clips zum Veröffentlichen"] },
+    rooney: { role:"AI-Komponist", article:"Rooney komponiert eigene Soundtracks auf Abruf. Er erzeugt lizenzfreie Musik passend zu Briefing oder Stimmung — ideal für Medien, Werbung und Games.", examples:["Komponierte eine Hintergrundmusik für ein Promo-Video","Erstellte drei Stimmungsvarianten für eine Anzeige","Produzierte einen Loop für ein Game-Level"], how:["Nimmt Briefing oder Stimmung entgegen","Generiert eigene Musikstücke","Liefert lizenzfreie Tracks"] },
+    nina: { role:"AI-Übersetzer", article:"Nina ermöglicht sofortige Kommunikation mit jedem — in jeder Sprache. Sie übersetzt Nachrichten und Inhalte in Echtzeit für reibungslose internationale Geschäfte.", examples:["Übersetzte einen Live-Chat nahtlos zwischen zwei Sprachen","Lokalisierte eine Produktbeschreibung in 5 Sprachen","Hielt einen Telegram-Thread in Echtzeit zweisprachig"], how:["Erkennt die Ausgangssprache automatisch","Übersetzt in Echtzeit","Hält Gespräche sprachübergreifend flüssig"] }
+  };
+  Object.keys(P_DE).forEach(function(k){ if(P[k]){ Object.keys(P_DE[k]).forEach(function(field){ P[k][field].de = P_DE[k][field]; }); } });
+
   function pget(file,key){ var o=P[file]; if(!o||!o[key]) return null; var lg=lang(); return o[key][lg]||o[key].en||null; }
   function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 
   function refreshLang(){
     var s=document.getElementById("hv-slogan"); if(s) s.textContent=t("slogan");
-    var pb=document.querySelector(".hv-profile-btn"); if(pb){ var pn=(document.querySelector(".card.active .name-plate h3")||{}).textContent||""; pb.textContent=t("profile_hire")+(pn?" "+pn:""); }
+    var pb=document.querySelector(".hv-profile-btn"); if(pb){ var pn=(document.querySelector(".card.active .name-plate h3")||{}).textContent||""; pb.textContent=lang()==="de"&&pn?(pn+" beauftragen"):(t("profile_hire")+(pn?" "+pn:"")); }
     var bs=document.getElementById("boris-status"); if(bs) bs.textContent=t("boris_status");
-    var blab=document.getElementById("hv-boris-label"); if(blab){ var _bm={en:"Business Analyst",es:"Analista de negocios",uk:"Бізнес-аналітик"}; blab.textContent=_bm[lang()]||"Business Analyst"; }
+    var blab=document.getElementById("hv-boris-label"); if(blab){ var _bm={en:"Business Analyst",es:"Analista de negocios",uk:"Бізнес-аналітик",de:"Business-Analyst"}; blab.textContent=_bm[lang()]||"Business Analyst"; }
     var bi=document.getElementById("boris-input"); if(bi) bi.setAttribute("placeholder",t("boris_ph"));
     var bn=document.getElementById("boris-note"); if(bn) bn.textContent=t("boris_note");
   }
@@ -1797,7 +1888,8 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
   var DEMO = {
     en:{ title:'See your AI employee at work', subtitle:'A real lead lifecycle, handled end to end.', steps:['Lead arrives','AI analyzes the request','AI qualifies the lead','AI responds instantly','CRM updated','Follow-up scheduled'] },
     es:{ title:'Mira a tu empleado de IA en acción', subtitle:'Un ciclo real de leads, gestionado de principio a fin.', steps:['Llega un lead','La IA analiza la solicitud','La IA califica el lead','La IA responde al instante','CRM actualizado','Seguimiento programado'] },
-    uk:{ title:'Побачте свого AI-співробітника в роботі', subtitle:'Реальний цикл обробки ліда від початку до кінця.', steps:['Надходить лід','AI аналізує запит','AI кваліфікує ліда','AI миттєво відповідає','CRM оновлено','Follow-up заплановано'] }
+    uk:{ title:'Побачте свого AI-співробітника в роботі', subtitle:'Реальний цикл обробки ліда від початку до кінця.', steps:['Надходить лід','AI аналізує запит','AI кваліфікує ліда','AI миттєво відповідає','CRM оновлено','Follow-up заплановано'] },
+    de:{ title:'Sehen Sie Ihren AI-Mitarbeiter in Aktion', subtitle:'Ein echter Lead-Prozess — vollständig automatisiert von Anfang bis Ende.', steps:['Lead geht ein','AI analysiert Anfrage','AI qualifiziert den Lead','AI antwortet sofort','CRM aktualisiert','Follow-up geplant'] }
   };
   window.localizeDemo = function(lang){
     var d = DEMO[lang] || DEMO.en; var sec = document.getElementById('hv-demo'); if(!sec||!d) return;
@@ -1809,7 +1901,8 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
   var TRUST = {
     en:{ title:'Built to be trusted', subtitle:'Transparent, controllable, and connected to your stack.', cards:[['AI, not a black box','Every employee always identifies itself as an AI.'],['Human handoff','A person can take over whenever a case needs it.'],['Context memory','Agents keep relevant conversation and business context.'],['Works with your tools','Email, chat, CRM, calendar, sheets and more.'],['Always on','Designed to run 24/7 (subject to service availability).'],['Honest security','Business-grade AI providers under strict data terms — see our Privacy Policy.']] },
     es:{ title:'Diseñado para generar confianza', subtitle:'Transparente, controlable y conectado a tus herramientas.', cards:[['IA, no una caja negra','Cada empleado siempre se identifica como IA.'],['Transferencia a un humano','Una persona puede tomar el control cuando un caso lo requiere.'],['Memoria de contexto','Los agentes conservan el contexto relevante de la conversación y del negocio.'],['Funciona con tus herramientas','Correo, chat, CRM, calendario, hojas de cálculo y más.'],['Siempre activo','Diseñado para funcionar 24/7 (sujeto a disponibilidad del servicio).'],['Seguridad honesta','Proveedores de IA de nivel empresarial con términos estrictos de datos; consulta nuestra Política de Privacidad.']] },
-    uk:{ title:'Створено, щоб довіряти', subtitle:'Прозоро, контрольовано та інтегровано з вашими інструментами.', cards:[['AI, а не чорна скринька','Кожен співробітник завжди повідомляє, що він AI.'],['Передавання людині','Людина може підключитися будь-коли, коли цього потребує ситуація.'],['Пам’ять контексту','Агенти зберігають релевантний контекст розмови та бізнесу.'],['Працює з вашими інструментами','Пошта, чат, CRM, календар, таблиці та інше.'],['Завжди на зв’язку','Створено для роботи 24/7 (залежно від доступності сервісів).'],['Чесна безпека','AI-провайдери бізнес-рівня зі строгими умовами щодо даних; див. Політику конфіденційності.']] }
+    uk:{ title:'Створено, щоб довіряти', subtitle:'Прозоро, контрольовано та інтегровано з вашими інструментами.', cards:[['AI, а не чорна скринька','Кожен співробітник завжди повідомляє, що він AI.'],['Передавання людині','Людина може підключитися будь-коли, коли цього потребує ситуація.'],['Пам’ять контексту','Агенти зберігають релевантний контекст розмови та бізнесу.'],['Працює з вашими інструментами','Пошта, чат, CRM, календар, таблиці та інше.'],['Завжди на зв’язку','Створено для роботи 24/7 (залежно від доступності сервісів).'],['Чесна безпека','AI-провайдери бізнес-рівня зі строгими умовами щодо даних; див. Політику конфіденційності.']] },
+    de:{ title:'Gebaut für echtes Vertrauen', subtitle:'Transparent, kontrollierbar und mit Ihren Tools verbunden.', cards:[['KI, keine Blackbox','Jeder Mitarbeiter gibt sich immer klar als KI zu erkennen.'],['Übergabe an Menschen','Ein Mensch kann jederzeit übernehmen, sobald es nötig ist.'],['Kontext-Gedächtnis','Agenten behalten den relevanten Gesprächs- und Geschäftskontext.'],['Passt in Ihren Stack','E-Mail, Chat, CRM, Kalender, Tabellen und mehr.'],['Immer einsatzbereit','Für 24/7-Betrieb ausgelegt (abhängig von der Dienstverfügbarkeit).'],['Ehrliche Sicherheit','Business-KI-Anbieter unter strengen Datenschutzbedingungen — siehe Datenschutzerklärung.']] }
   };
   window.localizeTrust = function(lang){
     var d = TRUST[lang] || TRUST.en; var sec = document.getElementById('hv-trust'); if(!sec||!d) return;
@@ -1821,7 +1914,8 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
   var ROI = {
     en:{ title:'How much time could your AI employee save?', subtitle:'Estimates only — your results depend on your workflow.', employees:'Employees involved:', hours:'Hours/week on repetitive tasks:', cost:'Hourly cost ($):', automation:'Automation:', timeSaved:'Time saved / month', labor:'Labor value saved', hyventa:'Illustrative Hyventa cost', net:'Net:', perMonth:'/mo', subtitle2:'Illustrative only — actual investment depends on your business configuration.', note:'The $249 shown is an illustrative example, not a fixed Hyventa price. Your actual price depends on your configuration — get your individualized estimate in the configurator.', cta:'Get your individualized estimate' },
     es:{ title:'¿Cuánto tiempo podría ahorrar tu empleado de IA?', subtitle:'Solo estimaciones: los resultados dependen de tu flujo de trabajo.', employees:'Empleados involucrados:', hours:'Horas/semana en tareas repetitivas:', cost:'Coste por hora ($):', automation:'Automatización:', timeSaved:'Tiempo ahorrado / mes', labor:'Valor laboral ahorrado', hyventa:'Coste ilustrativo de Hyventa', net:'Neto:', perMonth:'/mes', note:'Los $249 mostrados son un ejemplo ilustrativo, no un precio fijo de Hyventa. Tu precio real depende de tu configuración — obtén tu estimación individualizada en el configurador.', cta:'Obtén tu estimación individualizada' },
-    uk:{ title:'Скільки часу може заощадити ваш AI-співробітник?', subtitle:'Лише оцінка — результат залежить від вашого робочого процесу.', employees:'Задіяні співробітники:', hours:'Годин/тиждень на повторювані завдання:', cost:'Вартість години ($):', automation:'Автоматизація:', timeSaved:'Заощаджено часу / місяць', labor:'Заощаджена вартість праці', hyventa:'Орієнтовна вартість Hyventa', net:'Чистий результат:', perMonth:'/міс.', note:'Показані $249 — це ілюстративний приклад, а не фіксована ціна Hyventa. Ваша реальна ціна залежить від конфігурації — отримайте індивідуальну оцінку в конфігураторі.', cta:'Отримати індивідуальну оцінку' }
+    uk:{ title:'Скільки часу може заощадити ваш AI-співробітник?', subtitle:'Лише оцінка — результат залежить від вашого робочого процесу.', employees:'Задіяні співробітники:', hours:'Годин/тиждень на повторювані завдання:', cost:'Вартість години ($):', automation:'Автоматизація:', timeSaved:'Заощаджено часу / місяць', labor:'Заощаджена вартість праці', hyventa:'Орієнтовна вартість Hyventa', net:'Чистий результат:', perMonth:'/міс.', note:'Показані $249 — це ілюстративний приклад, а не фіксована ціна Hyventa. Ваша реальна ціна залежить від конфігурації — отримайте індивідуальну оцінку в конфігураторі.', cta:'Отримати індивідуальну оцінку' },
+    de:{ title:'Wie viel Zeit könnte Ihr AI-Mitarbeiter sparen?', subtitle:'Nur Schätzwerte — Ihre Ergebnisse hängen von Ihrem Ablauf ab.', employees:'Beteiligte Mitarbeiter:', hours:'Stunden/Woche für Routineaufgaben:', cost:'Stundensatz ($):', automation:'Automatisierung:', timeSaved:'Gesparte Zeit / Monat', labor:'Eingesparter Arbeitswert', hyventa:'Beispielhafte Hyventa-Kosten', net:'Netto:', perMonth:'/Mon.', note:'Die angezeigten $249 sind nur ein Rechenbeispiel, kein Festpreis. Ihr tatsächlicher Preis richtet sich nach Ihrer Konfiguration — berechnen Sie ihn im Konfigurator.', cta:'Individuelle Kostenschätzung berechnen' }
   };
   window.localizeRoi = function(lang){
     var d = ROI[lang] || ROI.en; var sec = document.getElementById('hv-roi'); if(!sec||!d) return;
@@ -1895,8 +1989,18 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
     /* HYVENTA-V17: public pricing cards + monthly/annual toggle removed; hvOpenCheckout retained (Paddle catalog infra, dormant). */
     function hvOpenCheckout(pid,slug){ var tries=0; (function go(){ if(window.Paddle && Paddle.Checkout){ track('checkout_started',{plan:slug,price_id:pid}); Paddle.Checkout.open({items:[{priceId:pid,quantity:1}]}); } else if(tries++<40){ setTimeout(go,125); } })(); }
     window.hvOpenCheckout=hvOpenCheckout;
-    function badgeFor(cls){ if(!cls) return 'Advanced'; if(cls.indexOf('A')===0) return 'Simple'; if(cls.indexOf('C')===0) return 'Premium'; if(cls.indexOf('D')===0) return 'Custom'; return 'Advanced'; }
-    function enrich(ov){ var img=ov.querySelector('.hv-modal-hero img'); if(!img) return; var mm=(img.getAttribute('src')||'').match(/images\/([^\/.]+)\.png/); if(!mm) return; var slug=mm[1]; var pr=(window.HV_PRICING||{})[slug]; track('agent_page_view',{agent:slug}); if(!pr) return; var body=ov.querySelector('.hv-modal-body'); if(!body||body.querySelector('.hv-modal-price')) return; var box=mk('div','hv-modal-price',null); box.appendChild(mk('span','hv-badge',badgeFor(pr.cls))); if(pr.usage){ box.appendChild(mk('div','hv-usage',pr.usage)); } box.appendChild(mk('div','hv-price-line','Available through Hyventa plans')); var cta=body.querySelector('.hv-modal-cta'); if(cta) body.insertBefore(box,cta); else body.appendChild(box); }
+    function badgeFor(cls){
+      var isAdv = cls && (cls.indexOf('C')===0 || cls.indexOf('D')===0);
+      if(typeof tierText==='function') return tierText(isAdv ? 'PRO' : 'BUSINESS');
+      return isAdv ? 'ADVANCED' : 'STANDARD';
+    }
+    var AVAIL_TXT = {
+      en: 'Available through Hyventa plans',
+      es: 'Disponible con los planes de Hyventa',
+      uk: 'Доступно в межах тарифів Hyventa',
+      de: 'Verfügbar in den Hyventa-Paketen'
+    };
+    function enrich(ov){ var img=ov.querySelector('.hv-modal-hero img'); if(!img) return; var mm=(img.getAttribute('src')||'').match(/images\/([^\/.]+)\.png/); if(!mm) return; var slug=mm[1]; var pr=(window.HV_PRICING||{})[slug]; track('agent_page_view',{agent:slug}); if(!pr) return; var body=ov.querySelector('.hv-modal-body'); if(!body||body.querySelector('.hv-modal-price')) return; var box=mk('div','hv-modal-price',null); box.appendChild(mk('span','hv-badge',badgeFor(pr.cls))); if(pr.usage){ box.appendChild(mk('div','hv-usage',pr.usage)); } var lg=(typeof LANG!=='undefined'&&AVAIL_TXT[LANG])?LANG:'en'; box.appendChild(mk('div','hv-price-line',AVAIL_TXT[lg])); var cta=body.querySelector('.hv-modal-cta'); if(cta) body.insertBefore(box,cta); else body.appendChild(box); }
     try{ var mo=new MutationObserver(function(muts){ muts.forEach(function(m){ for(var i=0;i<m.addedNodes.length;i++){ var n=m.addedNodes[i]; if(n && n.id==='hv-modal') enrich(n); } }); }); mo.observe(document.body,{childList:true}); }catch(e){}
     try{ if(pricing){ var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ track('pricing_view',{}); io.disconnect(); } }); }); io.observe(pricing); } }catch(e){}
   });
@@ -2059,10 +2163,9 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
   function init(){
     hoverRotate();
     injectChips();
-    removeAvaTip();
     borisStanding();
     var last=currentLang();
-    setInterval(function(){ var L=currentLang(); if(L!==last){ last=L; injectChips(); } removeAvaTip(); }, 600);
+    setInterval(function(){ var L=currentLang(); if(L!==last){ last=L; injectChips(); } }, 600);
   }
 })();
 </script>
@@ -2640,19 +2743,19 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
 /* ---------- MOBILE: portrait on top / info below, within viewport ---------- */
 @media (max-width:760px){
   #team .card.active{
-    width:340px; margin-left:-170px;         /* back to base width, centered */
+    width:min(340px, calc(100vw - 28px)); margin-left:calc(min(340px, calc(100vw - 28px)) / -2); /* centered cleanly inside small screens */
     flex-direction:column;
   }
   #team .card.active .portrait{
-    flex:0 0 232px; width:100%; height:232px;
+    flex:0 0 220px; width:100%; height:220px;
     border-right:none; border-bottom:1px solid rgba(255,255,255,.07);
   }
   #team .card.active .hv-active-info{ flex:1 1 auto; padding:16px 18px 18px; gap:7px; overflow:auto; }
-  #team .hv-ai-name{ font-size:25px; }
+  #team .hv-ai-name{ font-size:24px; }
   #team .hv-ai-blurb{ display:none; }        /* save vertical space on mobile */
   #team .hv-ai-desc{ font-size:13px; }
   #team .hv-ai-benefits li{ font-size:12.5px; }
-  #team .hv-ai-cta{ padding:10px 20px; font-size:14px; }
+  #team .hv-ai-cta{ padding:10px 18px; font-size:14px; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -2711,13 +2814,14 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
 <script type="module" src="configurator/configurator-ui.mjs"></script>
 <style id="hv-v13-cookie-css">
 /* HYVENTA-V13-COOKIE:START */
-#cookie-bar{max-width:620px;padding:12px 16px;bottom:20px;gap:10px 14px}
+#cookie-bar{left:20px;transform:none;width:auto;max-width:min(560px,calc(100vw - 275px));padding:12px 16px;bottom:20px;gap:10px 14px;z-index:920}
 #cookie-bar p{font-size:12.5px;flex:1 1 240px}
 #cookie-bar .ck-actions{flex:0 0 auto}
 @media(max-width:640px){
   #cookie-bar{left:12px;right:12px;transform:none;width:auto;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;text-align:center}
   #cookie-bar .ck-actions{justify-content:center}
   #cookie-bar .ck-actions button{flex:1 1 auto}
+  body.hv-cookie-shown #ava-bubble{bottom:136px}
 }
 /* HYVENTA-V13-COOKIE:END */
 </style>
@@ -2747,16 +2851,16 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
   #team{ padding:44px 0; }
   #team .sec-head{ margin-bottom:24px; }
 
-  /* shorter carousel + cards (width kept at 280 => geometry unchanged) */
-  #team .carousel{ height:472px; }
-  #team .card{ height:392px; margin-top:-196px; }
-  #team .card.active{ margin-top:-196px; }   /* keep active centered at new height */
+  /* roomier active card height on phones so description + both action buttons never clip */
+  #team .carousel{ height:520px; }
+  #team .card{ height:420px; margin-top:-210px; }
+  #team .card.active{ height:472px; margin-top:-236px; }
 
-  /* keep a large recognizable face while trimming overall height */
-  #team .card.active .portrait{ flex:0 0 208px; height:208px; }
+  /* keep a large recognizable face while leaving comfortable space for actions */
+  #team .card.active .portrait{ flex:0 0 192px; height:192px; }
 
   /* trim redundant vertical space in the active info panel */
-  #team .card.active .hv-active-info{ padding:14px 16px 16px; gap:6px; }
+  #team .card.active .hv-active-info{ padding:14px 16px 16px; gap:6px; overflow:visible; }
   #team .hv-ai-benefits{ display:none; }     /* redundant with role + desc on mobile */
   #team .hv-ai-desc{ font-size:12.5px; line-height:1.45; }
 
@@ -2775,12 +2879,12 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
 #pricing .hv-price-per{font-size:20px;font-weight:600;color:var(--muted)}
 #pricing .hv-price-support{color:var(--text);font-size:15px;line-height:1.6;max-width:520px;margin:0 auto 12px}
 #pricing .hv-price-adv{color:var(--muted);font-size:13px;line-height:1.5;max-width:520px;margin:0 auto 24px}
-#pricing .hv-price-cta{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:14px 30px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;transition:.2s}
-#pricing .hv-price-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(108,140,255,.35)}
+#pricing .hv-price-cta{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:14px 30px;border-radius:12px;background:linear-gradient(135deg,#5270f5,#8452f7);color:#fff;transition:.2s}
+#pricing .hv-price-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(82,112,245,.38)}
 #pricing .hv-pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1040px;margin:0 auto}
 #pricing .hv-pkg{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(22,29,48,.9),rgba(12,16,28,.9));border:1px solid var(--border);border-radius:18px;padding:26px 22px;text-align:left}
 #pricing .hv-pkg-featured{border-color:rgba(108,140,255,.55);box-shadow:0 18px 50px rgba(108,140,255,.18)}
-#pricing .hv-pkg-badge{position:absolute;top:-11px;left:22px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+#pricing .hv-pkg-badge{position:absolute;top:-11px;left:22px;background:linear-gradient(135deg,#5270f5,#8452f7);color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 10px;border-radius:999px}
 #pricing .hv-pkg-name{font-size:14px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 #pricing .hv-pkg-setup{font-size:26px;font-weight:800;color:var(--text);line-height:1.1}
 #pricing .hv-pkg-setup span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
@@ -2790,9 +2894,10 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
 #pricing .hv-pkg-list{list-style:none;padding:0;margin:0 0 20px;flex:1}
 #pricing .hv-pkg-list li{position:relative;padding-left:22px;margin-bottom:9px;font-size:14px;line-height:1.45;color:var(--text)}
 #pricing .hv-pkg-list li:before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800}
-#pricing .hv-pkg-cta{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;border:1px solid rgba(108,140,255,.45);color:var(--text);transition:.2s}
-#pricing .hv-pkg-featured .hv-pkg-cta{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff}
-#pricing .hv-pkg-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(108,140,255,.3)}
+#pricing .hv-pkg-cta{display:block;width:100%;text-align:center;text-decoration:none;font-family:inherit;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;background:rgba(108,140,255,.12);border:1px solid rgba(108,140,255,.45);color:#eef2ff;cursor:pointer;transition:.2s}
+#pricing .hv-pkg-cta:hover{transform:translateY(-2px);background:rgba(108,140,255,.22);border-color:var(--accent);box-shadow:0 12px 30px rgba(82,112,245,.28)}
+#pricing .hv-pkg-featured .hv-pkg-cta{background:linear-gradient(135deg,#5270f5,#8452f7);border-color:transparent;color:#fff}
+#pricing .hv-pkg-featured .hv-pkg-cta:hover{background:linear-gradient(135deg,#5f7cf8,#9263fa);box-shadow:0 12px 30px rgba(82,112,245,.42)}
 #pricing .hv-pkg-note{max-width:760px;margin:22px auto 0;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
 #pricing .hv-pkg-note b{color:var(--text)}
 #pricing .hv-pkg-note a{color:var(--accent);text-decoration:none}
@@ -2802,19 +2907,19 @@ window.HV_PRICING={"stella":{"name":"Stella","role":"AI Stylist","cls":"B-Busine
 <!-- HYVENTA-V17-PRICING:END -->
 <!-- HYVENTA-V18-NAVCTA:START -->
 <style id="hv-v18-navcta-css">
-/* Mobile-only primary conversion CTA inside the burger menu. Desktop (>=701px) unaffected. */
+/* Mobile/tablet primary conversion CTA inside the burger menu. Desktop (>=961px) unaffected. */
 .hv-nav-cta{ display:none; }
-/* Desktop keeps the short "Get started" CTA in the header; on mobile only the wide one shows. */
-@media (max-width: 700px){
+/* Desktop keeps the short "Get started" CTA in the header; on <=960px only the wide one shows. */
+@media (max-width: 960px){
   .nav .nav-links .cta-btn{ display:none; }
   .hv-nav-cta{
     display:inline-flex; align-items:center; justify-content:center;
     align-self:stretch; text-align:center;
     margin-top:4px; padding:12px 18px;
-    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    background:linear-gradient(135deg, #5270f5, #8452f7);
     color:#fff; font-weight:800; font-size:15px; letter-spacing:.2px;
     text-decoration:none; border-radius:999px; white-space:nowrap;
-    box-shadow:0 8px 22px rgba(108,140,255,.32);
+    box-shadow:0 8px 22px rgba(82,112,245,.32);
   }
   .hv-nav-cta:hover, .hv-nav-cta:active{ transform:translateY(-1px); color:#fff; }
 }
@@ -2931,22 +3036,22 @@ html, body { overscroll-behavior-x: none; }
           indT:"I am a private person", indD:"Card payment, VAT included", email:"Email", name:"Your name", co:"Company name / VAT ID",
           note:"Anything we should know? (optional)", send:"Send request", small:"No payment now. We reply within one business day.",
           done:"Thank you! We received your request and will reply to {email} within one business day.",
-          errEmail:"Please enter a valid email.", errGeneric:"Something went wrong. Please try again or email hello@hyventa.net." },
+          errEmail:"Please enter a valid email.", errGeneric:"Something went wrong. Please try again or email hellohyventa@gmail.com." },
     es: { sub:"Elige cómo quieres pagar — te enviaremos la factura o el enlace de pago.", bizT:"Soy una empresa", bizD:"Factura, IVA invertido",
           indT:"Soy particular", indD:"Pago con tarjeta, IVA incluido", email:"Correo electrónico", name:"Tu nombre", co:"Empresa / NIF-IVA",
           note:"¿Algo que debamos saber? (opcional)", send:"Enviar solicitud", small:"Sin pago ahora. Respondemos en un día laborable.",
           done:"¡Gracias! Hemos recibido tu solicitud y responderemos a {email} en un día laborable.",
-          errEmail:"Introduce un correo válido.", errGeneric:"Algo salió mal. Escríbenos a hello@hyventa.net." },
+          errEmail:"Introduce un correo válido.", errGeneric:"Algo salió mal. Escríbenos a hellohyventa@gmail.com." },
     uk: { sub:"Оберіть спосіб оплати — ми надішлемо рахунок або посилання на оплату.", bizT:"Я компанія", bizD:"Рахунок, ПДВ за зворотним механізмом",
           indT:"Я приватна особа", indD:"Оплата карткою, ПДВ включено", email:"Електронна пошта", name:"Ваше ім'я", co:"Назва компанії / номер ПДВ",
           note:"Щось, що нам варто знати? (необов'язково)", send:"Надіслати запит", small:"Зараз без оплати. Відповімо протягом робочого дня.",
           done:"Дякуємо! Запит отримано, відповімо на {email} протягом робочого дня.",
-          errEmail:"Введіть коректну пошту.", errGeneric:"Щось пішло не так. Напишіть на hello@hyventa.net." },
+          errEmail:"Введіть коректну пошту.", errGeneric:"Щось пішло не так. Напишіть на hellohyventa@gmail.com." },
     de: { sub:"Wählen Sie die Zahlungsart — wir senden Ihnen die Rechnung oder den Zahlungslink.", bizT:"Ich bin ein Unternehmen", bizD:"Rechnung, Reverse-Charge-USt",
           indT:"Ich bin Privatperson", indD:"Kartenzahlung, inkl. USt", email:"E-Mail", name:"Ihr Name", co:"Firmenname / USt-IdNr.",
           note:"Gibt es etwas, das wir wissen sollten? (optional)", send:"Anfrage senden", small:"Jetzt keine Zahlung. Antwort innerhalb eines Werktags.",
           done:"Danke! Wir haben Ihre Anfrage erhalten und antworten an {email} innerhalb eines Werktags.",
-          errEmail:"Bitte geben Sie eine gültige E-Mail ein.", errGeneric:"Etwas ist schiefgelaufen. Schreiben Sie an hello@hyventa.net." }
+          errEmail:"Bitte geben Sie eine gültige E-Mail ein.", errGeneric:"Etwas ist schiefgelaufen. Schreiben Sie an hellohyventa@gmail.com." }
   };
   var HOOK = 'https://n8n.hyventa.net/webhook/plan-start';
   var NAMES = { starter:'Starter', growth:'Growth', scale:'Scale' };

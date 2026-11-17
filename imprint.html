@@ -54,6 +54,7 @@
     <div class="lang">
       <button data-lang="en" class="active">EN</button>
       <button data-lang="es">ES</button>
+      <button data-lang="de">DE</button>
       <button data-lang="uk">UK</button>
     </div>
     <a class="back" href="index.html">← Home</a>
@@ -156,6 +157,36 @@
 <li>- Політика щодо файлів cookie</li>
 </ul>
 </div>
+<div class="lang-doc" data-lang="de">
+<h1>Unternehmensangaben &amp; Kontakt (Impressum)</h1>
+<p><em>Stand: 17. September 2026</em></p>
+<h2>Anbieter</h2>
+<p><strong>Hyventa</strong> — Einzelunternehmer (ФОП / Individual Entrepreneur) <strong>Achkasov O. S.</strong>, registriert in der Ukraine.</p>
+<p>Hyventa bietet KI-gestützte virtuelle Assistenten („AI-Mitarbeiter“), die Unternehmen auf ihren Websites und in Messenger-Kanälen einbinden.</p>
+<h2>Kontakt</h2>
+<ul>
+<li>- <strong>Allgemein &amp; Vertrieb:</strong> <a href="mailto:hellohyventa@gmail.com">hellohyventa@gmail.com</a></li>
+<li>- <strong>Datenschutz &amp; Datenanfragen:</strong> <a href="mailto:hellohyventa@gmail.com">hellohyventa@gmail.com</a></li>
+<li>- <strong>Website:</strong> https://hyventa.net</li>
+</ul>
+<h2>Rechtsform &amp; Registrierung</h2>
+<ul>
+<li>- Rechtsform: Einzelunternehmer (ФОП) nach ukrainischem Recht.</li>
+<li>- Registrierte Wirtschaftszweigcodes (КВЕД) im ukrainischen Unternehmensregister hinterlegt.</li>
+<li>- USt-/Steuerstatus: gemäß ukrainischem Recht anwendbar.</li>
+</ul>
+<h2>Verantwortlich für den Inhalt</h2>
+<p>Alexander — Gründer, Hyventa.</p>
+<h2>Streitbeilegung</h2>
+<p>Bei Anliegen wenden Sie sich bitte zuerst an <a href="mailto:hellohyventa@gmail.com">hellohyventa@gmail.com</a> — wir sind um eine direkte Klärung bemüht. Hinweis: Die OS-Plattform (ODR) der Europäischen Kommission wurde am 20. Juli 2025 eingestellt. Verbraucher in der EU können sich weiterhin an ihre nationale Verbraucherschlichtungsstelle (ADR) wenden.</p>
+<h2>Geltende Dokumente</h2>
+<ul>
+<li>- Datenschutzerklärung</li>
+<li>- Allgemeine Geschäftsbedingungen</li>
+<li>- Rückerstattungs- &amp; Kündigungsrichtlinie</li>
+<li>- Cookie-Richtlinie</li>
+</ul>
+</div>
 </main>
 <footer>
   <a href="/privacy">Privacy</a> ·
@@ -166,11 +197,11 @@
   <div style="margin-top:10px;">© <span id="year">2026</span> Hyventa · <span id="rights">All rights reserved.</span></div>
 </footer>
 <script>
-var BACK = {"en": "← Home", "es": "← Inicio", "uk": "← На головну"};
-var RIGHTS = {"en": "All rights reserved.", "es": "Todos los derechos reservados.", "uk": "Усі права захищено."};
+var BACK = {"en": "← Home", "es": "← Inicio", "de": "← Startseite", "uk": "← На головну"};
+var RIGHTS = {"en": "All rights reserved.", "es": "Todos los derechos reservados.", "de": "Alle Rechte vorbehalten.", "uk": "Усі права захищено."};
 function applyLang(lang){
   if(!document.querySelector('.lang-doc[data-lang="'+lang+'"]')) lang='en';
-  try{ localStorage.setItem('hyventa_lang', lang); }catch(e){}
+  try{ localStorage.setItem('hyventa_lang', lang); localStorage.setItem('hv_lang', lang); }catch(e){}
   document.documentElement.lang = lang;
   document.querySelectorAll('.lang-doc').forEach(function(d){
     d.classList.toggle('active', d.getAttribute('data-lang')===lang);
@@ -186,7 +217,7 @@ document.querySelectorAll('.lang button').forEach(function(b){
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 var saved='en';
-try{ saved=(localStorage.getItem('hyventa_lang')||navigator.language||'en').slice(0,2); }catch(e){}
+try{ saved=(localStorage.getItem('hyventa_lang')||localStorage.getItem('hv_lang')||navigator.language||'en').slice(0,2); }catch(e){}
 applyLang(saved);
 </script>
 </body>
