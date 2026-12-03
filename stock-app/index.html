@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0f17">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="/stock-app/manifest.json">
+<link rel="icon" type="image/png" href="/stock-app/icon-192.png">
+<link rel="apple-touch-icon" href="/stock-app/icon-192.png">
+<title>Stock AI — 4K Generator</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #141a26; --card2: #1c2434; --border: #263147;
+    --text: #eef2ff; --muted: #8b9bb4; --accent: #6366f1; --accent2: #818cf8;
+    --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 14px 14px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); max-width: 520px; margin-inline: auto;
+  }
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+  .title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; background: rgba(99,102,241,0.18); color: var(--accent2); padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+  .header-actions { display: flex; gap: 8px; }
+  .drive-btn, .install-btn {
+    text-decoration: none; color: var(--text); background: var(--card2); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .install-btn { background: var(--accent); border-color: var(--accent); color: #fff; display: none; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; margin-bottom: 12px;
+  }
+  .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; display: block; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preset {
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  .preset small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; margin-top: 2px; }
+  .preset:active { transform: scale(0.98); border-color: var(--accent); }
+  textarea, select, input {
+    width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 12px; font-size: 15px; outline: none; font-family: inherit;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  select { appearance: auto; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+    padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-main {
+    width: 100%; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; border: none;
+    padding: 15px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+  }
+  .btn-main:disabled { opacity: 0.55; }
+  .toast {
+    margin-top: 10px; padding: 11px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none;
+  }
+  .toast.ok { display: block; background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .toast.err { display: block; background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .status-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .refresh-btn {
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+  }
+  .exec-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .exec-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card2); padding: 8px 10px; border-radius: 10px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot.success { background: var(--green); }
+  .dot.error { background: var(--red); }
+  .dot.running { background: var(--amber); }
+  .muted { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">Stock AI <span class="badge">4K</span></div>
+    <div class="header-actions">
+      <button id="installBtn" class="install-btn" type="button">Установить</button>
+      <a class="drive-btn" href="https://drive.google.com/drive/folders/1HD4N5lZuqIcvp3uiRE4esi8zlloWXZTB" target="_blank" rel="noopener">Drive</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="label">Быстрый запуск (1 тап)</span>
+    <div class="presets">
+      <button type="button" class="preset" data-preset="top5">
+        5x Топ без лиц
+        <small>3:2 · fal.ai ($0.20)</small>
+      </button>
+      <button type="button" class="preset" data-preset="top10">
+        10x Топ без лиц
+        <small>3:2 · fal.ai ($0.40)</small>
+      </button>
+      <button type="button" class="preset" data-preset="mockup5">
+        5x Мокапы
+        <small>3:2 · fal.ai ($0.20)</small>
+      </button>
+      <button type="button" class="preset" data-preset="tex5">
+        5x Текстуры
+        <small>16:9 · fal.ai ($0.20)</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="label">Своя настройка</span>
+    <div style="margin-bottom:10px">
+      <textarea id="themes" placeholder="Темы (по одной на строку). Оставь пустым для авто-подбора топ-ниш без лиц."></textarea>
+    </div>
+
+    <div class="row" style="margin-bottom:10px">
+      <div>
+        <span class="label">Кол-во (1–15)</span>
+        <input id="count" type="number" min="1" max="15" value="5">
+      </div>
+      <div>
+        <span class="label">Код доступа</span>
+        <input id="pin" type="text" inputmode="numeric" autocomplete="off" placeholder="Код">
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px">
+      <span class="label">Провайдер / модель</span>
+      <select id="provider">
+        <option value="fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)">fal.ai — Seedream 4.5 (4K, $0.04)</option>
+        <option value="PiAPI — Nano Banana 2.1 (4K, $0.09/img)">PiAPI — Nano Banana 2.1 (4K, $0.09)</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:10px">
+      <span class="label">Режим стиля</span>
+      <select id="style_mode">
+        <option value="Smart (No faces in auto / match my theme strictly — recommended)">Smart (Авто без лиц / строго по теме)</option>
+        <option value="Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)">Топ без лиц (текстуры, мокапы, интерьеры)</option>
+        <option value="Photorealistic without people (objects, food, interiors & workspaces)">Фото без людей (интерьеры, еда, предметы)</option>
+        <option value="Abstract & tactile organic backgrounds (16:9)">Тактильные фоны и текстуры (16:9)</option>
+        <option value="Product mockups (blank labels)">Чистые мокапы (пустые этикетки)</option>
+        <option value="Conceptual surreal metaphors (no people)">Сюрреализм / метафоры (без людей)</option>
+        <option value="3D characters & clean renders">3D персонажи / рендеры</option>
+        <option value="Photorealistic scenes & people (wide editorial, no headshots)">Фото с людьми (живые сцены, без портретов)</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:14px">
+      <span class="label">Формат</span>
+      <div class="chips" id="ar-chips">
+        <button type="button" class="chip active" data-val="Auto (3:2 landscape — best seller, 16:9 for abstract)">Auto (3:2)</button>
+        <button type="button" class="chip" data-val="3:2 (Standard horizontal — best seller)">3:2</button>
+        <button type="button" class="chip" data-val="16:9 (Widescreen banner)">16:9</button>
+        <button type="button" class="chip" data-val="4:5 (Vertical SMM / Ads)">4:5</button>
+        <button type="button" class="chip" data-val="9:16 (Vertical Reels / Stories)">9:16</button>
+        <button type="button" class="chip" data-val="1:1 (Square)">1:1</button>
+      </div>
+    </div>
+
+    <button id="goBtn" type="button" class="btn-main">Запустить генерацию</button>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div class="card">
+    <div class="status-head">
+      <span class="label" style="margin:0">Последние генерации</span>
+      <button id="refreshBtn" type="button" class="refresh-btn">Обновить</button>
+    </div>
+    <div id="execList" class="exec-list"><div class="muted">Введи код доступа и нажми «Обновить»</div></div>
+  </div>
+
+<script>
+  const API_BASE = 'https://n8n.hyventa.net/webhook';
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/stock-app/sw.js', { scope: '/stock-app/' }).catch(() => {});
+  }
+
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-block';
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = 'none';
+  });
+
+  function safeGet(k, defVal) {
+    try { return localStorage.getItem(k) || defVal; } catch (e) { return defVal; }
+  }
+  function safeSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  let selectedAr = safeGet('as_ar', 'Auto (3:2 landscape — best seller, 16:9 for abstract)');
+  document.getElementById('pin').value = safeGet('as_pin', '');
+  document.getElementById('count').value = safeGet('as_count', '5');
+  const savedProv = safeGet('as_provider', '');
+  if (savedProv) document.getElementById('provider').value = savedProv;
+  const savedStyle = safeGet('as_style', '');
+  if (savedStyle) document.getElementById('style_mode').value = savedStyle;
+
+  function setAr(val) {
+    selectedAr = val;
+    safeSet('as_ar', val);
+    document.querySelectorAll('#ar-chips .chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.val === val);
+    });
+  }
+  setAr(selectedAr);
+
+  document.querySelectorAll('#ar-chips .chip').forEach((btn) => {
+    btn.addEventListener('click', () => setAr(btn.dataset.val));
+  });
+
+  const PRESETS = {
+    top5:    { themes: '', count: 5,  style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: 'Auto (3:2 landscape — best seller, 16:9 for abstract)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' },
+    top10:   { themes: '', count: 10, style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: 'Auto (3:2 landscape — best seller, 16:9 for abstract)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' },
+    mockup5: { themes: '', count: 5,  style: 'Product mockups (blank labels)', ar: '3:2 (Standard horizontal — best seller)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' },
+    tex5:    { themes: '', count: 5,  style: 'Abstract & tactile organic backgrounds (16:9)', ar: '16:9 (Widescreen banner)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' }
+  };
+
+  document.querySelectorAll('.preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      if (!p) return;
+      document.getElementById('themes').value = p.themes;
+      document.getElementById('count').value = String(p.count);
+      document.getElementById('style_mode').value = p.style;
+      document.getElementById('provider').value = p.provider;
+      setAr(p.ar);
+      runBatch();
+    });
+  });
+
+  function showToast(msg, ok) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + (ok ? 'ok' : 'err');
+  }
+
+  async function runBatch() {
+    const pin = document.getElementById('pin').value.trim();
+    if (!pin) { showToast('Введи код доступа', false); return; }
+    const count = Math.min(Math.max(parseInt(document.getElementById('count').value, 10) || 5, 1), 15);
+    const themes = document.getElementById('themes').value.trim();
+    const style_mode = document.getElementById('style_mode').value;
+    const provider = document.getElementById('provider').value;
+    safeSet('as_pin', pin);
+    safeSet('as_count', String(count));
+    safeSet('as_provider', provider);
+    safeSet('as_style', style_mode);
+
+    const btn = document.getElementById('goBtn');
+    btn.disabled = true; btn.textContent = 'Запускаю...';
+    try {
+      const res = await fetch(API_BASE + '/adobe-app-run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin, themes, count, style_mode, aspect_ratio: selectedAr, provider })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        showToast('Батч на ' + count + ' картинок запущен! Файлы появятся на Drive через 1–3 мин.', true);
+        setTimeout(loadStatus, 4000);
+      } else {
+        showToast('Ошибка: ' + (data.error || ('HTTP ' + res.status)), false);
+      }
+    } catch (e) {
+      showToast('Ошибка сети: ' + e.message, false);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Запустить генерацию';
+    }
+  }
+
+  async function loadStatus() {
+    const pin = document.getElementById('pin').value.trim();
+    if (!pin) return;
+    safeSet('as_pin', pin);
+    const list = document.getElementById('execList');
+    list.innerHTML = '<div class="muted">Загрузка...</div>';
+    try {
+      const res = await fetch(API_BASE + '/adobe-app-status?pin=' + encodeURIComponent(pin));
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        list.innerHTML = '<div class="muted">Ошибка: ' + (data.error || ('HTTP ' + res.status)) + '</div>';
+        return;
+      }
+      if (!data.items || !data.items.length) {
+        list.innerHTML = '<div class="muted">Запусков пока нет</div>';
+        return;
+      }
+      list.innerHTML = data.items.map((it) => {
+        const st = it.status || 'unknown';
+        const dt = it.startedAt ? new Date(it.startedAt).toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+        return '<div class="exec-item"><span><span class="dot ' + st + '"></span>#' + it.id + ' · ' + st + '</span><span class="muted">' + dt + '</span></div>';
+      }).join('');
+    } catch (e) {
+      list.innerHTML = '<div class="muted">Ошибка сети: ' + e.message + '</div>';
+    }
+  }
+
+  document.getElementById('goBtn').addEventListener('click', runBatch);
+  document.getElementById('refreshBtn').addEventListener('click', loadStatus);
+  if (document.getElementById('pin').value) loadStatus();
+</script>
+</body>
+</html>
