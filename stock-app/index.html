@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="/stock-app/manifest.json">
@@ -17,139 +17,186 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 14px 14px 42px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 12px 12px calc(72px + env(safe-area-inset-bottom, 0px));
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--bg); color: var(--text); max-width: 540px; margin-inline: auto;
   }
-  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-  .title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .badge { font-size: 11px; background: rgba(99,102,241,0.18); color: var(--accent2); padding: 3px 8px; border-radius: 999px; font-weight: 600; }
-  .header-actions { display: flex; gap: 6px; }
-  .drive-btn, .install-btn {
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 6px; }
+  .title { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .badge { font-size: 10px; background: rgba(99,102,241,0.2); color: var(--accent2); padding: 3px 7px; border-radius: 999px; font-weight: 700; }
+  .header-actions { display: flex; gap: 6px; align-items: center; }
+  .hdr-btn {
     text-decoration: none; color: var(--text); background: var(--card2); border: 1px solid var(--border);
-    padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
+  .hdr-btn.ok { border-color: rgba(34,197,94,0.45); color: #86efac; }
+  .hdr-btn.warn { border-color: rgba(245,158,11,0.55); color: #fcd34d; }
   .install-btn { background: var(--accent); border-color: var(--accent); color: #fff; display: none; }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .pin-drawer {
+    display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px; margin-bottom: 10px; gap: 8px; align-items: center;
+  }
+  .pin-drawer.open { display: flex; }
+  .pin-drawer input { flex: 1; padding: 8px 10px; font-size: 14px; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 10px; }
   .tab {
     background: var(--card); border: 1px solid var(--border); color: var(--muted);
-    padding: 10px 6px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    padding: 9px 2px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px; margin-bottom: 12px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+    padding: 13px; margin-bottom: 11px;
   }
-  .label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 7px; display: block; }
-  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; display: block; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .preset {
     background: var(--card2); border: 1px solid var(--border); color: var(--text);
-    padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer;
+    padding: 9px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer;
   }
-  .preset small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; margin-top: 2px; }
+  .preset small { display: block; color: var(--muted); font-weight: 400; font-size: 10.5px; margin-top: 2px; }
   .preset:active { transform: scale(0.98); border-color: var(--accent); }
   textarea, select, input {
     width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; font-family: inherit;
+    border-radius: 11px; padding: 10px 11px; font-size: 14px; outline: none; font-family: inherit;
   }
-  textarea { min-height: 74px; resize: vertical; }
+  textarea { min-height: 68px; resize: vertical; }
   select { appearance: auto; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
     background: var(--card2); border: 1px solid var(--border); color: var(--muted);
-    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn-main {
     width: 100%; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; border: none;
-    padding: 14px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+    padding: 14px; border-radius: 13px; font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(99,102,241,0.3);
   }
   .btn-main:disabled { opacity: 0.55; }
   .toast {
-    margin-top: 10px; padding: 11px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; display: none;
+    margin-top: 10px; padding: 10px 12px; border-radius: 11px; font-size: 13px; font-weight: 600; display: none;
   }
   .toast.ok { display: block; background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
   .toast.err { display: block; background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
   .csv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .csv-btn {
     background: var(--card2); border: 1px solid rgba(34,197,94,0.4); color: #86efac;
-    padding: 9px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
   }
   .status-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
-  .refresh-btn {
+  .mini-btn {
     background: var(--card2); border: 1px solid var(--border); color: var(--muted);
-    padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    padding: 6px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none;
   }
-  .exec-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .exec-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
   .exec-item {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
     background: var(--card2); padding: 8px 10px; border-radius: 10px;
   }
+  .exec-item a { color: var(--accent2); text-decoration: none; font-weight: 600; font-size: 12px; white-space: nowrap; }
   .pipe-tag {
     font-size: 10px; font-weight: 700; text-transform: uppercase;
-    padding: 2px 6px; border-radius: 6px; margin-right: 6px;
+    padding: 2px 6px; border-radius: 6px; margin-right: 5px;
     background: rgba(99,102,241,0.18); color: var(--accent2);
   }
   .pipe-tag.video { background: rgba(245,158,11,0.18); color: #fcd34d; }
   .pipe-tag.vector { background: rgba(34,197,94,0.18); color: #86efac; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .qc-badge {
+    font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 5px;
+    background: rgba(34,197,94,0.18); color: #86efac; margin-right: 5px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
   .dot.success { background: var(--green); }
   .dot.error { background: var(--red); }
   .dot.running { background: var(--amber); }
   .muted { color: var(--muted); font-size: 12px; }
-  .hidden { display: none; }
+  .hint { color: var(--muted); font-size: 11.5px; line-height: 1.4; margin-top: 5px; }
+  .file-box {
+    background: var(--card2); border: 1px dashed var(--border); border-radius: 11px;
+    padding: 10px; text-align: center; cursor: pointer;
+  }
+  .file-box input { display: none; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">STUDIO</span></div>
+    <div class="title">Stock AI <span class="badge">v2</span></div>
     <div class="header-actions">
-      <button id="installBtn" class="install-btn" type="button">Установить</button>
-      <a class="drive-btn" href="https://drive.google.com/drive/folders/1M0Jp5cTiICEohyKDYGP-RXULiyNGeL6V" target="_blank" rel="noopener">Drive</a>
+      <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
+      <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
+      <a class="hdr-btn" href="https://drive.google.com/drive/folders/1M0Jp5cTiICEohyKDYGP-RXULiyNGeL6V" target="_blank" rel="noopener">Drive</a>
     </div>
   </div>
 
+  <div id="pinDrawer" class="pin-drawer">
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Введи код доступа">
+    <button id="pinSaveBtn" class="hdr-btn ok" type="button">Сохранить</button>
+  </div>
+
   <div class="tabs" id="modeTabs">
-    <button type="button" class="tab active" data-tab="raster">Фото/Фоны</button>
-    <button type="button" class="tab" data-tab="png">PNG Alpha</button>
-    <button type="button" class="tab" data-tab="video">Видео 4K</button>
+    <button type="button" class="tab active" data-tab="raster">Фото</button>
+    <button type="button" class="tab" data-tab="png">PNG</button>
+    <button type="button" class="tab" data-tab="video">Видео</button>
+    <button type="button" class="tab" data-tab="loops">Лупы</button>
     <button type="button" class="tab" data-tab="vector">Вектор</button>
   </div>
 
-  <div class="card">
+  <div class="card" id="presetsCard">
     <span class="label">Быстрый запуск (1 тап)</span>
     <div class="presets" id="presetsBox"></div>
   </div>
 
   <div class="card">
-    <span class="label">Настройки запуска</span>
+    <span class="label" id="settingsTitle">Настройки запуска</span>
+
+    <!-- Common prompt/themes textarea (hidden only when not needed; used as description in loops) -->
     <div style="margin-bottom:10px">
       <textarea id="themes" placeholder="Темы (по одной на строку). Пусто = авто-подбор трендов."></textarea>
     </div>
 
-    <div class="row" style="margin-bottom:10px">
-      <div>
-        <span class="label">Кол-во</span>
-        <input id="count" type="number" min="1" max="15" value="5">
-      </div>
-      <div>
-        <span class="label">Код доступа</span>
-        <input id="pin" type="text" inputmode="numeric" autocomplete="off" placeholder="Код">
-      </div>
-    </div>
-
+    <!-- RASTER (JPG) FIELDS -->
     <div id="rasterFields">
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <span class="label">Кол-во (1–15)</span>
+          <input id="countRaster" type="number" min="1" max="15" value="5">
+        </div>
+        <div>
+          <span class="label">Формат</span>
+          <select id="rasterAr">
+            <option value="Auto (3:2 landscape — best seller, 16:9 for abstract)">Auto (3:2 / 16:9)</option>
+            <option value="3:2 (Standard horizontal — best seller)">3:2 Горизонт.</option>
+            <option value="16:9 (Widescreen banner)">16:9 Баннер</option>
+            <option value="4:5 (Vertical SMM / Ads)">4:5 Вертикаль</option>
+            <option value="9:16 (Vertical Reels / Stories)">9:16 Stories</option>
+            <option value="1:1 (Square)">1:1 Квадрат</option>
+          </select>
+        </div>
+      </div>
       <div style="margin-bottom:10px">
-        <span class="label">Провайдер</span>
-        <select id="provider">
-          <option value="fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)">fal.ai — Seedream 4.5 (4K, $0.04)</option>
-          <option value="PiAPI — Nano Banana 2.1 (4K, $0.09/img)">PiAPI — Nano Banana 2.1 (4K, $0.09)</option>
+        <span class="label">Модель генерации (fal.ai + PiAPI)</span>
+        <select id="rasterProvider">
+          <option value="fal_seedream_45" data-cost="0.04">fal · Seedream 4.5 (4K, $0.04)</option>
+          <option value="fal_seedream_55" data-cost="0.04">fal · Seedream 5.5 (Новый 4K, $0.04)</option>
+          <option value="fal_nano_banana_2" data-cost="0.04">fal · Nano Banana 2 (4K, $0.04)</option>
+          <option value="fal_nano_banana_pro" data-cost="0.10">fal · Nano Banana Pro (4K, ~$0.10)</option>
+          <option value="fal_flux_2_pro" data-cost="0.045">fal · FLUX.2 Pro (Фотореализм 4MP, ~$0.045)</option>
+          <option value="fal_flux_ultra_raw" data-cost="0.06">fal · FLUX 1.1 Ultra Raw (Натур. фото, ~$0.06)</option>
+          <option value="fal_recraft_v4_pro" data-cost="0.04">fal · Recraft V4 Pro (Дизайн/Мокапы, ~$0.04)</option>
+          <option value="piapi_nb3" data-cost="0.06">PiAPI · Nano Banana 3 (4K, ~$0.06)</option>
+          <option value="piapi_nb21_2k" data-cost="0.04">PiAPI · Nano Banana 2.1 (2K хит, $0.04)</option>
+          <option value="piapi_nb21_4k" data-cost="0.09">PiAPI · Nano Banana 2.1 (4K, $0.09)</option>
         </select>
       </div>
-      <div style="margin-bottom:10px" id="rasterStyleWrap">
+      <div style="margin-bottom:12px">
         <span class="label">Режим стиля</span>
-        <select id="style_mode">
+        <select id="rasterStyle">
           <option value="Smart (No faces in auto / match my theme strictly — recommended)">Smart (Авто без лиц / строго по теме)</option>
           <option value="Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)">Топ без лиц (фоны, тени, концепты)</option>
           <option value="Abstract & tactile organic backgrounds (16:9)">Фоны, тени и текстуры (16:9)</option>
@@ -160,63 +207,162 @@
           <option value="Photorealistic scenes & people (wide editorial, no headshots)">Фото с людьми (живые сцены, без портретов)</option>
         </select>
       </div>
-      <div style="margin-bottom:14px">
-        <span class="label">Формат</span>
-        <div class="chips" id="ar-chips">
-          <button type="button" class="chip active" data-val="Auto (3:2 landscape — best seller, 16:9 for abstract)">Auto</button>
-          <button type="button" class="chip" data-val="3:2 (Standard horizontal — best seller)">3:2</button>
-          <button type="button" class="chip" data-val="16:9 (Widescreen banner)">16:9</button>
-          <button type="button" class="chip" data-val="4:5 (Vertical SMM / Ads)">4:5</button>
-          <button type="button" class="chip" data-val="9:16 (Vertical Reels / Stories)">9:16</button>
-          <button type="button" class="chip" data-val="1:1 (Square)">1:1</button>
+    </div>
+
+    <!-- PNG ALPHA FIELDS -->
+    <div id="pngFields" class="hidden">
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <span class="label">Кол-во (1–15)</span>
+          <input id="countPng" type="number" min="1" max="15" value="5">
         </div>
+        <div>
+          <span class="label">Формат</span>
+          <select id="pngAr">
+            <option value="1:1 (Square)">1:1 Квадрат</option>
+            <option value="3:2 (Standard horizontal — best seller)">3:2 Горизонт.</option>
+            <option value="16:9 (Widescreen banner)">16:9 Широкий</option>
+            <option value="4:5 (Vertical SMM / Ads)">4:5 Вертикаль</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:12px">
+        <span class="label">Движок прозрачного PNG (Alpha)</span>
+        <select id="pngProvider">
+          <option value="png_seedream_55" data-cost="0.04">fal · Seedream 5.5 (Нативная альфа, ~$0.04)</option>
+          <option value="png_nb2_birefnet" data-cost="0.05">fal · Nano Banana 2 (4K) + BiRefNet вырезка (~$0.05)</option>
+          <option value="png_flux2_birefnet" data-cost="0.06">fal · FLUX.2 Pro + BiRefNet вырезка (~$0.06)</option>
+          <option value="png_recraft_birefnet" data-cost="0.05">fal · Recraft V4 Pro + BiRefNet вырезка (~$0.05)</option>
+        </select>
       </div>
     </div>
 
+    <!-- AI VIDEO FIELDS -->
     <div id="videoFields" class="hidden">
       <div style="margin-bottom:10px">
-        <span class="label">Видео-движок (без звука)</span>
+        <span class="label">Видео-модель (без звука)</span>
         <select id="videoProvider">
-          <option value="fal_veo31_lite">fal.ai — Veo 3.1 Lite (1080p, ~$0.30/6s)</option>
-          <option value="fal_veo31_fast_4k">fal.ai — Veo 3.1 Fast (4K UHD, ~$1.80/6s)</option>
-          <option value="fal_veo31_fast">fal.ai — Veo 3.1 Fast (1080p, ~$0.60/6s)</option>
-          <option value="piapi">PiAPI — Veo 3 Fast (резерв)</option>
+          <option value="fal_veo31_lite" data-cps="0.05">fal · Veo 3.1 Lite (1080p, ~$0.05/с)</option>
+          <option value="fal_veo31_fast" data-cps="0.10">fal · Veo 3.1 Fast (1080p, ~$0.10/с)</option>
+          <option value="fal_veo31_fast_4k" data-cps="0.30">fal · Veo 3.1 Fast (4K UHD, ~$0.30/с)</option>
+          <option value="fal_veo31_std_4k" data-cps="0.40">fal · Veo 3.1 Standard (4K UHD, ~$0.40/с)</option>
+          <option value="fal_kling_3_pro" data-cps="0.12">fal · Kling 3.0 Pro (1080p, до 15с, ~$0.12/с)</option>
+          <option value="fal_kling_26_pro" data-cps="0.10">fal · Kling 2.6 Pro (1080p, 5/10с, ~$0.10/с)</option>
+          <option value="fal_wan_3" data-cps="0.20">fal · Wan 3.0 (1080p, плавный, ~$0.20/с)</option>
+          <option value="piapi_veo3" data-cps="0.10">PiAPI · Veo 3 Fast (1080p, резерв)</option>
+          <option value="piapi_kling" data-cps="0.08">PiAPI · Kling Video (5/10с, резерв)</option>
         </select>
       </div>
-      <div class="row" style="margin-bottom:14px">
+      <div class="row3" style="margin-bottom:12px">
         <div>
-          <span class="label">Длительность</span>
+          <span class="label">Кол-во</span>
+          <input id="countVideo" type="number" min="1" max="10" value="2">
+        </div>
+        <div>
+          <span class="label">Длина</span>
           <select id="videoDuration">
             <option value="6s">6 сек</option>
             <option value="8s">8 сек</option>
+            <option value="10s">10 сек (Kling)</option>
+            <option value="15s">15 сек (Kling 3)</option>
             <option value="4s">4 сек</option>
           </select>
         </div>
         <div>
           <span class="label">Кадр</span>
           <select id="videoAr">
-            <option value="16:9">16:9 (UHD/FHD)</option>
-            <option value="9:16">9:16 (Vertical)</option>
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
           </select>
         </div>
       </div>
     </div>
 
-    <div id="vectorFields" class="hidden">
+    <!-- LOOPS / OWN VIDEO CLIPS FIELDS -->
+    <div id="loopsFields" class="hidden">
       <div style="margin-bottom:10px">
-        <span class="label">Генератор SVG</span>
-        <select id="vectorProvider">
-          <option value="fal_recraft_v4">fal.ai — Recraft V4 Vector ($0.08/SVG → EPS+PNG)</option>
-          <option value="recraft_direct">Recraft API прям. (если пополнен)</option>
+        <div class="status-head" style="margin-bottom:5px">
+          <span class="label" style="margin:0">Исходник из Drive (Raw Video Inbox)</span>
+          <div style="display:flex;gap:5px">
+            <a id="inboxFolderLink" class="mini-btn" href="https://drive.google.com/drive/folders/1M0Jp5cTiICEohyKDYGP-RXULiyNGeL6V" target="_blank" rel="noopener">Открыть Inbox</a>
+            <button id="refreshInboxBtn" type="button" class="mini-btn">Обновить</button>
+          </div>
+        </div>
+        <select id="inboxFileSelect">
+          <option value="">— Нажми «Обновить» или загрузи файл ниже —</option>
         </select>
       </div>
-      <div style="margin-bottom:14px">
-        <span class="label">Направление вектора</span>
-        <select id="vectorStyle">
-          <option value="utility_sets">Утилитарные наборы (иконки, стрелки, спарклы, бейджи)</option>
-          <option value="seasonal">Сезонные (Весна, День святого Валентина, 8 Марта)</option>
-          <option value="business">Бизнес, схемы и UI-элементы</option>
-          <option value="auto">Смешанный авто-подбор</option>
+
+      <div style="margin-bottom:10px">
+        <label class="file-box" for="clipFileInput">
+          <div id="clipFileLabel" style="font-size:13px;font-weight:600">📱 Или выбрать видео прямо с телефона</div>
+          <div class="hint">MP4 / MOV (для больших 4K-файлов >60 МБ лучше кидать в Drive Inbox)</div>
+          <input id="clipFileInput" type="file" accept="video/mp4,video/quicktime,video/*">
+        </label>
+      </div>
+
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <span class="label">Режим нарезки</span>
+          <select id="clipMode">
+            <option value="seamless_loop">Бесшовный луп (кроссфейд 1.2с)</option>
+            <option value="clean_cut">Чистая вырезка (без лупа)</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Кол-во вырезок</span>
+          <select id="clipsCount">
+            <option value="1">1 клип</option>
+            <option value="2">2 клипа</option>
+            <option value="3" selected>3 клипа</option>
+            <option value="4">4 клипа</option>
+            <option value="5">5 клипов</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row3" style="margin-bottom:12px">
+        <div>
+          <span class="label">Длина (сек)</span>
+          <input id="clipDuration" type="number" min="5" max="25" value="8">
+        </div>
+        <div>
+          <span class="label">Старт (сек)</span>
+          <input id="clipStart" type="number" min="0" max="600" value="0">
+        </div>
+        <div>
+          <span class="label">Шаг (сек)</span>
+          <input id="clipStep" type="number" min="2" max="120" value="10">
+        </div>
+      </div>
+      <div class="hint" style="margin-bottom:10px">
+        Убирает звук, держит 16:9 (4K/1080p), делает уникальные заголовки/ключи через AI (без флага Generative AI) и кладёт в «Adobe Stock - Video Loops» + CSV Видео.
+      </div>
+    </div>
+
+    <!-- VECTOR FIELDS -->
+    <div id="vectorFields" class="hidden">
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <span class="label">Кол-во (1–10)</span>
+          <input id="countVector" type="number" min="1" max="10" value="3">
+        </div>
+        <div>
+          <span class="label">Направление</span>
+          <select id="vectorStyle">
+            <option value="utility_sets">Утилитарные (иконки, стрелки)</option>
+            <option value="seasonal">Сезонные (Весна / Цветы)</option>
+            <option value="business">Бизнес и UI-схемы</option>
+            <option value="auto">Смешанный авто</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:12px">
+        <span class="label">Генератор вектора (SVG → EPS + PNG)</span>
+        <select id="vectorProvider">
+          <option value="fal_recraft_v4" data-cost="0.08">fal · Recraft V4 Vector ($0.08/SVG)</option>
+          <option value="fal_recraft_v4_pro" data-cost="0.30">fal · Recraft V4 Pro Vector ($0.30/SVG)</option>
+          <option value="recraft_direct" data-cost="0.08">Recraft API прямой (резерв)</option>
         </select>
       </div>
     </div>
@@ -238,9 +384,14 @@
   <div class="card">
     <div class="status-head">
       <span class="label" style="margin:0">Последние запуски</span>
-      <button id="refreshBtn" type="button" class="refresh-btn">Обновить</button>
+      <button id="refreshBtn" type="button" class="mini-btn">Обновить</button>
     </div>
-    <div id="execList" class="exec-list"><div class="muted">Введи код доступа и нажми «Обновить»</div></div>
+    <div id="execList" class="exec-list"><div class="muted">Введи PIN в шапке и нажми «Обновить»</div></div>
+  </div>
+
+  <div class="card" id="recentFilesCard">
+    <span class="label">Последние готовые файлы (Drive + QC)</span>
+    <div id="recentFilesList" class="exec-list"><div class="muted">Появятся после обновления статуса</div></div>
   </div>
 
 <script>
@@ -272,62 +423,119 @@
     try { localStorage.setItem(k, v); } catch (e) {}
   }
 
-  let activeTab = safeGet('as_tab', 'raster');
-  let selectedAr = safeGet('as_ar', 'Auto (3:2 landscape — best seller, 16:9 for abstract)');
-  document.getElementById('pin').value = safeGet('as_pin', '');
-  document.getElementById('count').value = safeGet('as_count', '5');
+  let activeTab = safeGet('as_tab_v2', 'raster');
+  let pollTimer = null;
+
+  // PIN drawer management
+  const pinInput = document.getElementById('pin');
+  const pinDrawer = document.getElementById('pinDrawer');
+  const pinToggleBtn = document.getElementById('pinToggleBtn');
+  pinInput.value = safeGet('as_pin', '');
+
+  function syncPinBadge() {
+    const has = Boolean(pinInput.value.trim());
+    pinToggleBtn.textContent = has ? '🔓 PIN' : '🔒 PIN';
+    pinToggleBtn.className = 'hdr-btn ' + (has ? 'ok' : 'warn');
+  }
+  syncPinBadge();
+  pinToggleBtn.addEventListener('click', () => pinDrawer.classList.toggle('open'));
+  document.getElementById('pinSaveBtn').addEventListener('click', () => {
+    safeSet('as_pin', pinInput.value.trim());
+    syncPinBadge();
+    pinDrawer.classList.remove('open');
+    loadStatus();
+    if (activeTab === 'loops') loadInbox();
+  });
+
+  // Restore saved selects
+  ['rasterProvider','rasterStyle','rasterAr','pngProvider','pngAr','videoProvider','videoDuration','videoAr','vectorProvider','vectorStyle'].forEach((id) => {
+    const el = document.getElementById(id);
+    const saved = safeGet('as_' + id, '');
+    if (el && saved && Array.from(el.options).some(o => o.value === saved)) el.value = saved;
+    if (el) el.addEventListener('change', () => { safeSet('as_' + id, el.value); updateGoBtnLabel(); });
+  });
+  ['countRaster','countPng','countVideo','countVector','clipsCount'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateGoBtnLabel);
+  });
 
   const TAB_PRESETS = {
     raster: [
-      { id: 'r_top', title: '5x Топ без лиц', sub: '3:2 · Seedream 4.5', cfg: { count: 5, style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: 'Auto (3:2 landscape — best seller, 16:9 for abstract)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' } },
-      { id: 'r_tex', title: '5x Фоны / Тени', sub: '16:9 · Seedream 4.5', cfg: { count: 5, style: 'Abstract & tactile organic backgrounds (16:9)', ar: '16:9 (Widescreen banner)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' } },
-      { id: 'r_mck', title: '5x Мокапы / Подиум', sub: '3:2 · Seedream 4.5', cfg: { count: 5, style: 'Product mockups (blank labels)', ar: '3:2 (Standard horizontal — best seller)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' } },
-      { id: 'r_pho', title: '5x Предметы / Еда', sub: '3:2 · Без людей', cfg: { count: 5, style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)', provider: 'fal.ai — Seedream 4.5 (4K, $0.04/img — recommended)' } }
+      { title: '5x Фоны / Тени', sub: '16:9 · Seedream 4.5 ($0.20)', cfg: { count: 5, provider: 'fal_seedream_45', style: 'Abstract & tactile organic backgrounds (16:9)', ar: '16:9 (Widescreen banner)' } },
+      { title: '5x Фотореализм', sub: '3:2 · FLUX.2 Pro (~$0.23)', cfg: { count: 5, provider: 'fal_flux_2_pro', style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)' } },
+      { title: '5x Nano Banana 2', sub: '3:2 · 4K fal ($0.20)', cfg: { count: 5, provider: 'fal_nano_banana_2', style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: '3:2 (Standard horizontal — best seller)' } },
+      { title: '5x Мокапы / Дизайн', sub: '3:2 · Recraft V4 Pro (~$0.20)', cfg: { count: 5, provider: 'fal_recraft_v4_pro', style: 'Product mockups (blank labels)', ar: '3:2 (Standard horizontal — best seller)' } }
     ],
     png: [
-      { id: 'p_iso', title: '5x Изолир. PNG', sub: '1:1 · Seedream 5.5 Alpha', cfg: { count: 5, ar: '1:1 (Square)' } },
-      { id: 'p_bot', title: '5x Листья / Цветы', sub: '1:1 · Seedream 5.5 Alpha', cfg: { count: 5, ar: '1:1 (Square)', themes: 'Minimalist botanical eucalyptus branch isolated on transparent background\nWatercolor pastel peony blossom isolated on transparent background' } },
-      { id: 'p_obj', title: '3x Подарки / Ленты', sub: '3:2 · Seedream 5.5 Alpha', cfg: { count: 3, ar: '3:2 (Standard horizontal — best seller)', themes: 'Luxury satin gift bow isolated on transparent background\nPolished gold geometric frame ornament isolated on transparent background' } },
-      { id: 'p_ui', title: '5x 3D Элементы', sub: '1:1 · Seedream 5.5 Alpha', cfg: { count: 5, ar: '1:1 (Square)', themes: 'Glossy minimal 3D glass sphere iridescent isolated on transparent background\nMinimalist frosted glass abstract ribbon isolated on transparent background' } }
+      { title: '5x Нативная Альфа', sub: '1:1 · Seedream 5.5 (~$0.20)', cfg: { count: 5, provider: 'png_seedream_55', ar: '1:1 (Square)' } },
+      { title: '5x 4K + Вырезка', sub: '1:1 · NB2 + BiRefNet (~$0.25)', cfg: { count: 5, provider: 'png_nb2_birefnet', ar: '1:1 (Square)' } },
+      { title: '3x Предметы FLUX', sub: '1:1 · FLUX.2 + BiRefNet (~$0.18)', cfg: { count: 3, provider: 'png_flux2_birefnet', ar: '1:1 (Square)' } },
+      { title: '5x 3D / Иконки', sub: '1:1 · Recraft + BiRefNet (~$0.25)', cfg: { count: 5, provider: 'png_recraft_birefnet', ar: '1:1 (Square)' } }
     ],
     video: [
-      { id: 'v_vfx', title: '2x Искры / VFX', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 glowing orange campfire embers drifting slowly upward on black background, no people\nWidescreen 16:9 warm golden bokeh particles gently floating on dark background, no people' } },
-      { id: 'v_bg', title: '2x Шёлк / Волны', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 dark indigo and teal smooth flowing liquid silk wave backdrop, no people' } },
-      { id: 'v_nat', title: '2x Природа / Туман', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9' } },
-      { id: 'v_4k', title: '1x Нативный 4K UHD', sub: '16:9 · Veo 3.1 Fast ($1.80)', cfg: { count: 1, provider: 'fal_veo31_fast_4k', duration: '6s', ar: '16:9' } }
+      { title: '2x Искры / VFX', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 glowing orange campfire embers drifting slowly upward on pure black background, no people\nWidescreen 16:9 warm golden bokeh particles gently floating on dark background, no people' } },
+      { title: '1x Kling 3.0 (10с)', sub: '16:9 · Физика огня (~$1.20)', cfg: { count: 1, provider: 'fal_kling_3_pro', duration: '10s', ar: '16:9', themes: 'Widescreen 16:9 slow motion campfire wood flames and glowing embers at night on dark background, static tripod, no people' } },
+      { title: '2x Шёлк / Волны', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 dark indigo and teal smooth flowing liquid silk wave backdrop, no people' } },
+      { title: '1x Нативный 4K', sub: '16:9 · Veo 3.1 Fast ($1.80)', cfg: { count: 1, provider: 'fal_veo31_fast_4k', duration: '6s', ar: '16:9' } }
+    ],
+    loops: [
+      { title: '3x Лупа по 8с', sub: 'Костёр / природа · кроссфейд', cfg: { mode: 'seamless_loop', clips: '3', dur: 8, start: 0, step: 10, desc: 'Warm campfire flames and glowing wood embers burning at night' } },
+      { title: '5x Лупов по 6с', sub: 'Макс. вырезок из длинного', cfg: { mode: 'seamless_loop', clips: '5', dur: 6, start: 0, step: 8 } },
+      { title: '2x Чистых клипа 10с', sub: 'Без кроссфейда, без звука', cfg: { mode: 'clean_cut', clips: '2', dur: 10, start: 0, step: 12 } },
+      { title: '1x Длинный луп 15с', sub: 'Фон / релакс 16:9', cfg: { mode: 'seamless_loop', clips: '1', dur: 15, start: 0, step: 16 } }
     ],
     vector: [
-      { id: 'l_util', title: '3x Иконки / Стрелки', sub: 'Recraft V4 → SVG+EPS+PNG', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'utility_sets' } },
-      { id: 'l_seas', title: '3x Весна / Цветы', sub: 'Recraft V4 → SVG+EPS+PNG', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'seasonal' } },
-      { id: 'l_biz', title: '3x Бизнес / Схемы', sub: 'Recraft V4 → SVG+EPS+PNG', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'business' } },
-      { id: 'l_test', title: '1x Тест Вектор', sub: '1 SVG+EPS+PNG ($0.08)', cfg: { count: 1, provider: 'fal_recraft_v4', style: 'utility_sets' } }
+      { title: '3x Иконки / Стрелки', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'utility_sets' } },
+      { title: '3x Весна / Цветы', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'seasonal' } },
+      { title: '1x Pro Вектор', sub: 'Recraft V4 Pro ($0.30)', cfg: { count: 1, provider: 'fal_recraft_v4_pro', style: 'business' } },
+      { title: '3x Бизнес / Схемы', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'business' } }
     ]
   };
 
-  function setAr(val) {
-    selectedAr = val;
-    safeSet('as_ar', val);
-    document.querySelectorAll('#ar-chips .chip').forEach((b) => {
-      b.classList.toggle('active', b.dataset.val === val);
-    });
+  function updateGoBtnLabel() {
+    const btn = document.getElementById('goBtn');
+    if (btn.disabled) return;
+    if (activeTab === 'raster') {
+      const n = parseInt(document.getElementById('countRaster').value, 10) || 5;
+      const sel = document.getElementById('rasterProvider');
+      const unit = parseFloat(sel.options[sel.selectedIndex]?.dataset?.cost || '0.04');
+      btn.textContent = 'Запустить · ' + n + ' фото · ~$' + (n * unit).toFixed(2);
+    } else if (activeTab === 'png') {
+      const n = parseInt(document.getElementById('countPng').value, 10) || 5;
+      const sel = document.getElementById('pngProvider');
+      const unit = parseFloat(sel.options[sel.selectedIndex]?.dataset?.cost || '0.04');
+      btn.textContent = 'Запустить · ' + n + ' PNG · ~$' + (n * unit).toFixed(2);
+    } else if (activeTab === 'video') {
+      const n = parseInt(document.getElementById('countVideo').value, 10) || 2;
+      const sec = parseInt(document.getElementById('videoDuration').value, 10) || 6;
+      const sel = document.getElementById('videoProvider');
+      const cps = parseFloat(sel.options[sel.selectedIndex]?.dataset?.cps || '0.05');
+      btn.textContent = 'Запустить · ' + n + ' видео · ~$' + (n * sec * cps).toFixed(2);
+    } else if (activeTab === 'loops') {
+      const n = parseInt(document.getElementById('clipsCount').value, 10) || 3;
+      btn.textContent = 'Нарезать и залупить · ' + n + ' клип(а)';
+    } else {
+      const n = parseInt(document.getElementById('countVector').value, 10) || 3;
+      const sel = document.getElementById('vectorProvider');
+      const unit = parseFloat(sel.options[sel.selectedIndex]?.dataset?.cost || '0.08');
+      btn.textContent = 'Запустить · ' + n + ' вектор · ~$' + (n * unit).toFixed(2);
+    }
   }
-  setAr(selectedAr);
-  document.querySelectorAll('#ar-chips .chip').forEach((btn) => {
-    btn.addEventListener('click', () => setAr(btn.dataset.val));
-  });
 
   function renderTab(tab) {
     activeTab = tab;
-    safeSet('as_tab', tab);
-    document.querySelectorAll('#modeTabs .tab').forEach((t) => {
-      t.classList.toggle('active', t.dataset.tab === tab);
+    safeSet('as_tab_v2', tab);
+    document.querySelectorAll('#modeTabs .tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
+    ['rasterFields','pngFields','videoFields','loopsFields','vectorFields'].forEach((id) => {
+      document.getElementById(id).classList.add('hidden');
     });
-    document.getElementById('rasterFields').classList.toggle('hidden', tab !== 'raster' && tab !== 'png');
-    document.getElementById('rasterStyleWrap').classList.toggle('hidden', tab === 'png');
-    document.getElementById('videoFields').classList.toggle('hidden', tab !== 'video');
-    document.getElementById('vectorFields').classList.toggle('hidden', tab !== 'vector');
-    if (tab === 'video') document.getElementById('count').value = '2';
-    else if (tab === 'vector') document.getElementById('count').value = '3';
+    const map = { raster: 'rasterFields', png: 'pngFields', video: 'videoFields', loops: 'loopsFields', vector: 'vectorFields' };
+    document.getElementById(map[tab]).classList.remove('hidden');
+
+    const ta = document.getElementById('themes');
+    ta.placeholder = (tab === 'loops')
+      ? 'Описание видео (например: костёр ночью на природе) — для генерации уникальных Title и Keywords.'
+      : 'Темы (по одной на строку). Пусто = авто-подбор трендов.';
 
     const box = document.getElementById('presetsBox');
     box.innerHTML = '';
@@ -336,32 +544,59 @@
       btn.type = 'button';
       btn.className = 'preset';
       btn.innerHTML = p.title + '<small>' + p.sub + '</small>';
-      btn.addEventListener('click', () => applyPresetAndRun(tab, p.cfg));
+      btn.addEventListener('click', () => applyPreset(tab, p.cfg));
       box.appendChild(btn);
     });
+    updateGoBtnLabel();
+    if (tab === 'loops' && pinInput.value.trim()) loadInbox();
   }
 
   document.querySelectorAll('#modeTabs .tab').forEach((t) => {
     t.addEventListener('click', () => renderTab(t.dataset.tab));
   });
 
-  function applyPresetAndRun(tab, cfg) {
+  function applyPreset(tab, cfg) {
+    if (tab === 'loops') {
+      if (cfg.mode) document.getElementById('clipMode').value = cfg.mode;
+      if (cfg.clips) document.getElementById('clipsCount').value = cfg.clips;
+      if (cfg.dur) document.getElementById('clipDuration').value = String(cfg.dur);
+      if (cfg.start !== undefined) document.getElementById('clipStart').value = String(cfg.start);
+      if (cfg.step) document.getElementById('clipStep').value = String(cfg.step);
+      if (cfg.desc) document.getElementById('themes').value = cfg.desc;
+      updateGoBtnLabel();
+      showToast('Пресет лупов применён — выбери видео из Inbox или с телефона и жми кнопку ниже.', true);
+      return;
+    }
     document.getElementById('themes').value = cfg.themes || '';
-    if (cfg.count) document.getElementById('count').value = String(cfg.count);
-    if (tab === 'raster' || tab === 'png') {
-      if (cfg.style) document.getElementById('style_mode').value = cfg.style;
-      if (cfg.provider) document.getElementById('provider').value = cfg.provider;
-      if (cfg.ar) setAr(cfg.ar);
+    if (tab === 'raster') {
+      document.getElementById('countRaster').value = String(cfg.count || 5);
+      if (cfg.provider) document.getElementById('rasterProvider').value = cfg.provider;
+      if (cfg.style) document.getElementById('rasterStyle').value = cfg.style;
+      if (cfg.ar) document.getElementById('rasterAr').value = cfg.ar;
+    } else if (tab === 'png') {
+      document.getElementById('countPng').value = String(cfg.count || 5);
+      if (cfg.provider) document.getElementById('pngProvider').value = cfg.provider;
+      if (cfg.ar) document.getElementById('pngAr').value = cfg.ar;
     } else if (tab === 'video') {
+      document.getElementById('countVideo').value = String(cfg.count || 2);
       if (cfg.provider) document.getElementById('videoProvider').value = cfg.provider;
       if (cfg.duration) document.getElementById('videoDuration').value = cfg.duration;
       if (cfg.ar) document.getElementById('videoAr').value = cfg.ar;
     } else if (tab === 'vector') {
+      document.getElementById('countVector').value = String(cfg.count || 3);
       if (cfg.provider) document.getElementById('vectorProvider').value = cfg.provider;
       if (cfg.style) document.getElementById('vectorStyle').value = cfg.style;
     }
+    updateGoBtnLabel();
     runBatch();
   }
+
+  document.getElementById('clipFileInput').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    document.getElementById('clipFileLabel').textContent = f
+      ? ('📎 Выбран: ' + f.name + ' (' + (f.size / 1048576).toFixed(1) + ' МБ)')
+      : '📱 Или выбрать видео прямо с телефона';
+  });
 
   function showToast(msg, ok) {
     const t = document.getElementById('toast');
@@ -369,71 +604,148 @@
     t.className = 'toast ' + (ok ? 'ok' : 'err');
   }
 
-  function downloadCsv(fmt) {
-    const pin = document.getElementById('pin').value.trim();
-    if (!pin) { showToast('Введи код доступа', false); return; }
+  function requirePin() {
+    const pin = pinInput.value.trim();
+    if (!pin) {
+      pinDrawer.classList.add('open');
+      showToast('Сначала введи PIN в шапке', false);
+      return '';
+    }
     safeSet('as_pin', pin);
+    syncPinBadge();
+    return pin;
+  }
+
+  function downloadCsv(fmt) {
+    const pin = requirePin();
+    if (!pin) return;
     window.open(API_BASE + '/adobe-csv?pin=' + encodeURIComponent(pin) + '&format=' + encodeURIComponent(fmt) + '&limit=100', '_blank');
   }
 
-  async function runBatch() {
-    const pin = document.getElementById('pin').value.trim();
-    if (!pin) { showToast('Введи код доступа', false); return; }
-    const count = Math.min(Math.max(parseInt(document.getElementById('count').value, 10) || 3, 1), 15);
-    const themes = document.getElementById('themes').value.trim();
-    safeSet('as_pin', pin);
-    safeSet('as_count', String(count));
-
-    let endpoint = '/adobe-app-run';
-    let bodyObj = {};
-    let label = 'JPG';
-
-    if (activeTab === 'raster' || activeTab === 'png') {
-      const isPng = (activeTab === 'png');
-      bodyObj = {
-        pin,
-        themes,
-        count,
-        style_mode: isPng ? 'PNG Transparent — Isolated elements (Seedream 5.5)' : document.getElementById('style_mode').value,
-        aspect_ratio: selectedAr,
-        provider: document.getElementById('provider').value,
-        output_mode: isPng ? 'png_transparent' : 'jpg'
-      };
-      label = isPng ? 'PNG' : 'Фото';
-    } else if (activeTab === 'video') {
-      endpoint = '/adobe-video-run';
-      bodyObj = {
-        pin,
-        themes,
-        count: Math.min(count, 10),
-        provider: document.getElementById('videoProvider').value,
-        duration: document.getElementById('videoDuration').value,
-        aspect_ratio: document.getElementById('videoAr').value
-      };
-      label = 'Видео';
-    } else {
-      endpoint = '/adobe-vector-run';
-      bodyObj = {
-        pin,
-        themes,
-        count: Math.min(count, 10),
-        provider: document.getElementById('vectorProvider').value,
-        style_mode: document.getElementById('vectorStyle').value
-      };
-      label = 'Вектор';
+  async function loadInbox() {
+    const pin = pinInput.value.trim();
+    if (!pin) return;
+    const sel = document.getElementById('inboxFileSelect');
+    sel.innerHTML = '<option value="">Загружаю список из Drive...</option>';
+    try {
+      const res = await fetch(API_BASE + '/adobe-inbox-list?pin=' + encodeURIComponent(pin));
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        sel.innerHTML = '<option value="">Ошибка: ' + (data.error || res.status) + '</option>';
+        return;
+      }
+      if (data.folder_url) document.getElementById('inboxFolderLink').href = data.folder_url;
+      const files = data.files || [];
+      if (!files.length) {
+        sel.innerHTML = '<option value="">Папка Inbox пуста — закинь видео в Drive или выбери ниже</option>';
+        return;
+      }
+      sel.innerHTML = '<option value="">— Выбери видео из Drive Inbox (' + files.length + ') —</option>' +
+        files.map(f => {
+          const mb = f.size ? (' (' + (Number(f.size) / 1048576).toFixed(1) + ' МБ)') : '';
+          return '<option value="' + f.id + '" data-name="' + (f.name || '').replace(/"/g, '') + '">' + f.name + mb + '</option>';
+        }).join('');
+    } catch (e) {
+      sel.innerHTML = '<option value="">Ошибка сети: ' + e.message + '</option>';
     }
+  }
+
+  async function runBatch() {
+    const pin = requirePin();
+    if (!pin) return;
 
     const btn = document.getElementById('goBtn');
-    btn.disabled = true; btn.textContent = 'Запускаю...';
+    const themes = document.getElementById('themes').value.trim();
+    btn.disabled = true;
+    btn.textContent = 'Отправляю...';
+
     try {
-      const res = await fetch(API_BASE + endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(bodyObj)
-      });
-      const data = await res.json();
+      let res, data, msg;
+      if (activeTab === 'loops') {
+        const fileEl = document.getElementById('clipFileInput');
+        const selEl = document.getElementById('inboxFileSelect');
+        const driveId = selEl.value;
+        const driveName = selEl.options[selEl.selectedIndex]?.dataset?.name || '';
+        const localFile = fileEl.files && fileEl.files[0];
+
+        if (!localFile && !driveId) {
+          showToast('Выбери видео из папки Drive Inbox или с телефона!', false);
+          return;
+        }
+        const clips_count = document.getElementById('clipsCount').value;
+        const clip_duration = document.getElementById('clipDuration').value;
+        const start_sec = document.getElementById('clipStart').value;
+        const step_sec = document.getElementById('clipStep').value;
+        const mode = document.getElementById('clipMode').value;
+
+        if (localFile) {
+          const fd = new FormData();
+          fd.append('pin', pin);
+          fd.append('clips_count', clips_count);
+          fd.append('clip_duration', clip_duration);
+          fd.append('start_sec', start_sec);
+          fd.append('step_sec', step_sec);
+          fd.append('mode', mode);
+          fd.append('description', themes);
+          fd.append('drive_file_name', localFile.name);
+          fd.append('file', localFile, localFile.name);
+          res = await fetch(API_BASE + '/adobe-clip-run', { method: 'POST', body: fd });
+        } else {
+          res = await fetch(API_BASE + '/adobe-clip-run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin, drive_file_id: driveId, drive_file_name: driveName, clips_count: Number(clips_count), clip_duration: Number(clip_duration), start_sec: Number(start_sec), step_sec: Number(step_sec), mode, description: themes })
+          });
+        }
+        data = await res.json();
+        msg = 'Нарезка ' + clips_count + ' клип(а) запущена! Ищи готовые лупы в Drive → Video Loops и CSV Видео.';
+      } else {
+        let endpoint = '/adobe-app-run';
+        let bodyObj = {};
+        let label = 'Фото';
+
+        if (activeTab === 'raster' || activeTab === 'png') {
+          const isPng = (activeTab === 'png');
+          const count = Math.min(Math.max(parseInt(document.getElementById(isPng ? 'countPng' : 'countRaster').value, 10) || 5, 1), 15);
+          bodyObj = {
+            pin, themes, count,
+            style_mode: isPng ? 'PNG Transparent — Isolated elements (Seedream 5.5)' : document.getElementById('rasterStyle').value,
+            aspect_ratio: document.getElementById(isPng ? 'pngAr' : 'rasterAr').value,
+            provider: document.getElementById(isPng ? 'pngProvider' : 'rasterProvider').value,
+            output_mode: isPng ? 'png_transparent' : 'jpg'
+          };
+          label = isPng ? 'PNG Alpha' : 'Фото';
+        } else if (activeTab === 'video') {
+          endpoint = '/adobe-video-run';
+          const count = Math.min(Math.max(parseInt(document.getElementById('countVideo').value, 10) || 2, 1), 10);
+          bodyObj = {
+            pin, themes, count,
+            provider: document.getElementById('videoProvider').value,
+            duration: document.getElementById('videoDuration').value,
+            aspect_ratio: document.getElementById('videoAr').value
+          };
+          label = 'Видео';
+        } else {
+          endpoint = '/adobe-vector-run';
+          const count = Math.min(Math.max(parseInt(document.getElementById('countVector').value, 10) || 3, 1), 10);
+          bodyObj = {
+            pin, themes, count,
+            provider: document.getElementById('vectorProvider').value,
+            style_mode: document.getElementById('vectorStyle').value
+          };
+          label = 'Вектор';
+        }
+        res = await fetch(API_BASE + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyObj)
+        });
+        data = await res.json();
+        msg = 'Батч «' + label + '» (' + bodyObj.count + ' шт.) запущен! Файлы появятся на Drive.';
+      }
+
       if (res.ok && data.ok) {
-        showToast('Батч «' + label + '» (' + bodyObj.count + ' шт.) запущен! Файлы появятся на Drive.', true);
+        showToast(msg, true);
         setTimeout(loadStatus, 3500);
       } else {
         showToast('Ошибка: ' + (data.error || ('HTTP ' + res.status)), false);
@@ -441,16 +753,16 @@
     } catch (e) {
       showToast('Ошибка сети: ' + e.message, false);
     } finally {
-      btn.disabled = false; btn.textContent = 'Запустить генерацию';
+      btn.disabled = false;
+      updateGoBtnLabel();
     }
   }
 
   async function loadStatus() {
-    const pin = document.getElementById('pin').value.trim();
+    const pin = pinInput.value.trim();
     if (!pin) return;
-    safeSet('as_pin', pin);
     const list = document.getElementById('execList');
-    list.innerHTML = '<div class="muted">Загрузка...</div>';
+    const filesList = document.getElementById('recentFilesList');
     try {
       const res = await fetch(API_BASE + '/adobe-app-status?pin=' + encodeURIComponent(pin));
       const data = await res.json();
@@ -458,17 +770,28 @@
         list.innerHTML = '<div class="muted">Ошибка: ' + (data.error || ('HTTP ' + res.status)) + '</div>';
         return;
       }
-      if (!data.items || !data.items.length) {
-        list.innerHTML = '<div class="muted">Запусков пока нет</div>';
-        return;
-      }
-      const pipeLabel = { raster: 'Фото/PNG', video: 'Видео', vector: 'Вектор' };
-      list.innerHTML = data.items.map((it) => {
+      const items = data.items || [];
+      const pipeLabel = { raster: 'Фото/PNG', video: 'Видео/Луп', vector: 'Вектор' };
+      list.innerHTML = items.length ? items.map((it) => {
         const st = it.status || 'unknown';
         const pipe = it.pipeline || 'raster';
         const dt = it.startedAt ? new Date(it.startedAt).toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
         return '<div class="exec-item"><span><span class="dot ' + st + '"></span><span class="pipe-tag ' + pipe + '">' + (pipeLabel[pipe] || pipe) + '</span>#' + it.id + ' · ' + st + '</span><span class="muted">' + dt + '</span></div>';
-      }).join('');
+      }).join('') : '<div class="muted">Запусков пока нет</div>';
+
+      const recent = data.recent_files || [];
+      if (recent.length) {
+        filesList.innerHTML = recent.map((f) => {
+          const qc = f.qc_score ? ('<span class="qc-badge">QC ' + f.qc_score + '</span>') : '';
+          const title = (f.title || f.filename || 'Файл').slice(0, 44);
+          const link = f.file_url ? ('<a href="' + f.file_url + '" target="_blank" rel="noopener">Drive ↗</a>') : '';
+          return '<div class="exec-item"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + qc + title + '</span>' + link + '</div>';
+        }).join('');
+      }
+
+      const hasRunning = items.some(it => it.status === 'running' || it.status === 'waiting');
+      clearTimeout(pollTimer);
+      if (hasRunning) pollTimer = setTimeout(loadStatus, 8000);
     } catch (e) {
       list.innerHTML = '<div class="muted">Ошибка сети: ' + e.message + '</div>';
     }
@@ -477,10 +800,11 @@
   renderTab(activeTab);
   document.getElementById('goBtn').addEventListener('click', runBatch);
   document.getElementById('refreshBtn').addEventListener('click', loadStatus);
+  document.getElementById('refreshInboxBtn').addEventListener('click', loadInbox);
   document.querySelectorAll('.csv-btn').forEach((b) => {
     b.addEventListener('click', () => downloadCsv(b.dataset.csv));
   });
-  if (document.getElementById('pin').value) loadStatus();
+  if (pinInput.value) loadStatus();
 </script>
 </body>
 </html>
