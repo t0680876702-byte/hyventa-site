@@ -126,7 +126,7 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">v2</span></div>
+    <div class="title">Stock AI <span class="badge">v2.1</span></div>
     <div class="header-actions">
       <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
       <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
@@ -278,65 +278,107 @@
       </div>
     </div>
 
-    <!-- LOOPS / OWN VIDEO CLIPS FIELDS -->
+    <!-- LOOPS / OWN VIDEO CLIPS + SERVER $0 4K LOOPS -->
     <div id="loopsFields" class="hidden">
-      <div style="margin-bottom:10px">
-        <div class="status-head" style="margin-bottom:5px">
-          <span class="label" style="margin:0">Исходник из Drive (Raw Video Inbox)</span>
-          <div style="display:flex;gap:5px">
-            <a id="inboxFolderLink" class="mini-btn" href="https://drive.google.com/drive/folders/1M0Jp5cTiICEohyKDYGP-RXULiyNGeL6V" target="_blank" rel="noopener">Открыть Inbox</a>
-            <button id="refreshInboxBtn" type="button" class="mini-btn">Обновить</button>
+      <div class="chips" id="loopSubMode" style="margin-bottom:10px">
+        <button type="button" class="chip active" data-lmode="own">Из моего видео</button>
+        <button type="button" class="chip" data-lmode="proc">$0 4K-лупы (Сервер)</button>
+      </div>
+
+      <div id="loopOwnBox">
+        <div style="margin-bottom:10px">
+          <div class="status-head" style="margin-bottom:5px">
+            <span class="label" style="margin:0">Исходник из Drive (Raw Video Inbox)</span>
+            <div style="display:flex;gap:5px">
+              <a id="inboxFolderLink" class="mini-btn" href="https://drive.google.com/drive/folders/1eSgNnW4vABfkGZno_xX4q5Tk3_0fH3D8" target="_blank" rel="noopener">Открыть Inbox</a>
+              <button id="refreshInboxBtn" type="button" class="mini-btn">Обновить</button>
+            </div>
+          </div>
+          <select id="inboxFileSelect">
+            <option value="">— Нажми «Обновить» или загрузи файл ниже —</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:10px">
+          <label class="file-box" for="clipFileInput">
+            <div id="clipFileLabel" style="font-size:13px;font-weight:600">📱 Или выбрать видео прямо с телефона</div>
+            <div class="hint">MP4 / MOV (для больших 4K-файлов >60 МБ лучше кидать в Drive Inbox)</div>
+            <input id="clipFileInput" type="file" accept="video/mp4,video/quicktime,video/*">
+          </label>
+        </div>
+
+        <div class="row" style="margin-bottom:10px">
+          <div>
+            <span class="label">Режим нарезки</span>
+            <select id="clipMode">
+              <option value="seamless_loop">Бесшовный луп (кроссфейд 1.2с)</option>
+              <option value="clean_cut">Чистая вырезка (без лупа)</option>
+            </select>
+          </div>
+          <div>
+            <span class="label">Кол-во вырезок</span>
+            <select id="clipsCount">
+              <option value="1">1 клип</option>
+              <option value="2">2 клипа</option>
+              <option value="3" selected>3 клипа</option>
+              <option value="4">4 клипа</option>
+              <option value="5">5 клипов</option>
+            </select>
           </div>
         </div>
-        <select id="inboxFileSelect">
-          <option value="">— Нажми «Обновить» или загрузи файл ниже —</option>
-        </select>
+
+        <div class="row3" style="margin-bottom:12px">
+          <div>
+            <span class="label">Длина (сек)</span>
+            <input id="clipDuration" type="number" min="5" max="25" value="8">
+          </div>
+          <div>
+            <span class="label">Старт (сек)</span>
+            <input id="clipStart" type="number" min="0" max="600" value="0">
+          </div>
+          <div>
+            <span class="label">Шаг (сек)</span>
+            <input id="clipStep" type="number" min="2" max="120" value="10">
+          </div>
+        </div>
+        <div class="hint" style="margin-bottom:10px">
+          Убирает звук, держит 16:9 (4K/1080p), делает уникальные заголовки/ключи через AI (без флага Generative AI) и кладёт в «Adobe Stock - Video Loops» + CSV Видео.
+        </div>
       </div>
 
-      <div style="margin-bottom:10px">
-        <label class="file-box" for="clipFileInput">
-          <div id="clipFileLabel" style="font-size:13px;font-weight:600">📱 Или выбрать видео прямо с телефона</div>
-          <div class="hint">MP4 / MOV (для больших 4K-файлов >60 МБ лучше кидать в Drive Inbox)</div>
-          <input id="clipFileInput" type="file" accept="video/mp4,video/quicktime,video/*">
-        </label>
-      </div>
-
-      <div class="row" style="margin-bottom:10px">
-        <div>
-          <span class="label">Режим нарезки</span>
-          <select id="clipMode">
-            <option value="seamless_loop">Бесшовный луп (кроссфейд 1.2с)</option>
-            <option value="clean_cut">Чистая вырезка (без лупа)</option>
+      <div id="loopProcBox" class="hidden">
+        <div style="margin-bottom:10px">
+          <span class="label">Пресет процедурного 4K-лупа ($0 · на сервере)</span>
+          <select id="procPreset">
+            <option value="gold_bokeh">Gold Bokeh — Золотое боке 4K (MP4)</option>
+            <option value="liquid_aurora">Liquid Aurora — Тёмный шёлк / градиент 4K (MP4)</option>
+            <option value="embers_dark">Fire Embers Dark — Искры костра на чёрном 4K (MP4)</option>
+            <option value="embers_alpha">Fire Embers Alpha — Искры VFX с альфой 4K (ProRes 4444 MOV)</option>
+            <option value="particles_dark">Dust Particles Dark — Частицы света 4K (MP4)</option>
+            <option value="particles_alpha">Dust Particles Alpha — Частицы VFX 4K (ProRes 4444 MOV)</option>
           </select>
         </div>
-        <div>
-          <span class="label">Кол-во вырезок</span>
-          <select id="clipsCount">
-            <option value="1">1 клип</option>
-            <option value="2">2 клипа</option>
-            <option value="3" selected>3 клипа</option>
-            <option value="4">4 клипа</option>
-            <option value="5">5 клипов</option>
-          </select>
+        <div class="row" style="margin-bottom:12px">
+          <div>
+            <span class="label">Длительность</span>
+            <select id="procDuration">
+              <option value="6">6 сек</option>
+              <option value="8" selected>8 сек</option>
+              <option value="10">10 сек</option>
+              <option value="15">15 сек</option>
+            </select>
+          </div>
+          <div>
+            <span class="label">FPS</span>
+            <select id="procFps">
+              <option value="30" selected>30 fps</option>
+              <option value="24">24 fps</option>
+            </select>
+          </div>
         </div>
-      </div>
-
-      <div class="row3" style="margin-bottom:12px">
-        <div>
-          <span class="label">Длина (сек)</span>
-          <input id="clipDuration" type="number" min="5" max="25" value="8">
+        <div class="hint" style="margin-bottom:10px">
+          Рендерится на твоём сервере (stock-video-worker) за $0, без AI-галочки, сразу заливается в «Adobe Stock - Video Loops» и попадает в CSV Видео.
         </div>
-        <div>
-          <span class="label">Старт (сек)</span>
-          <input id="clipStart" type="number" min="0" max="600" value="0">
-        </div>
-        <div>
-          <span class="label">Шаг (сек)</span>
-          <input id="clipStep" type="number" min="2" max="120" value="10">
-        </div>
-      </div>
-      <div class="hint" style="margin-bottom:10px">
-        Убирает звук, держит 16:9 (4K/1080p), делает уникальные заголовки/ключи через AI (без флага Generative AI) и кладёт в «Adobe Stock - Video Loops» + CSV Видео.
       </div>
     </div>
 
@@ -424,6 +466,7 @@
   }
 
   let activeTab = safeGet('as_tab_v2', 'raster');
+  let loopSubMode = safeGet('as_loop_submode', 'own');
   let pollTimer = null;
 
   // PIN drawer management
@@ -479,10 +522,10 @@
       { title: '1x Нативный 4K', sub: '16:9 · Veo 3.1 Fast ($1.80)', cfg: { count: 1, provider: 'fal_veo31_fast_4k', duration: '6s', ar: '16:9' } }
     ],
     loops: [
-      { title: '3x Лупа по 8с', sub: 'Костёр / природа · кроссфейд', cfg: { mode: 'seamless_loop', clips: '3', dur: 8, start: 0, step: 10, desc: 'Warm campfire flames and glowing wood embers burning at night' } },
-      { title: '5x Лупов по 6с', sub: 'Макс. вырезок из длинного', cfg: { mode: 'seamless_loop', clips: '5', dur: 6, start: 0, step: 8 } },
-      { title: '2x Чистых клипа 10с', sub: 'Без кроссфейда, без звука', cfg: { mode: 'clean_cut', clips: '2', dur: 10, start: 0, step: 12 } },
-      { title: '1x Длинный луп 15с', sub: 'Фон / релакс 16:9', cfg: { mode: 'seamless_loop', clips: '1', dur: 15, start: 0, step: 16 } }
+      { title: '3x Лупа из видео', sub: '8с · костёр / природа · кроссфейд', cfg: { lmode: 'own', mode: 'seamless_loop', clips: '3', dur: 8, start: 0, step: 10, desc: 'Warm campfire flames and glowing wood embers burning at night' } },
+      { title: '5x Вырезок по 6с', sub: 'Из твоего видео (Drive Inbox)', cfg: { lmode: 'own', mode: 'seamless_loop', clips: '5', dur: 6, start: 0, step: 8 } },
+      { title: '$0 4K Боке / Шёлк', sub: 'Сервер · Gold Bokeh 8с MP4', cfg: { lmode: 'proc', preset: 'gold_bokeh', dur: '8', fps: '30', autoRun: true } },
+      { title: '$0 4K Искры Alpha', sub: 'Сервер · ProRes 4444 MOV', cfg: { lmode: 'proc', preset: 'embers_alpha', dur: '8', fps: '30', autoRun: true } }
     ],
     vector: [
       { title: '3x Иконки / Стрелки', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'utility_sets' } },
@@ -512,8 +555,13 @@
       const cps = parseFloat(sel.options[sel.selectedIndex]?.dataset?.cps || '0.05');
       btn.textContent = 'Запустить · ' + n + ' видео · ~$' + (n * sec * cps).toFixed(2);
     } else if (activeTab === 'loops') {
-      const n = parseInt(document.getElementById('clipsCount').value, 10) || 3;
-      btn.textContent = 'Нарезать и залупить · ' + n + ' клип(а)';
+      if (loopSubMode === 'proc') {
+        const d = document.getElementById('procDuration').value || '8';
+        btn.textContent = 'Сгенерировать 4K-луп (' + d + 'с · $0)';
+      } else {
+        const n = parseInt(document.getElementById('clipsCount').value, 10) || 3;
+        btn.textContent = 'Нарезать и залупить · ' + n + ' клип(а)';
+      }
     } else {
       const n = parseInt(document.getElementById('countVector').value, 10) || 3;
       const sel = document.getElementById('vectorProvider');
@@ -521,6 +569,20 @@
       btn.textContent = 'Запустить · ' + n + ' вектор · ~$' + (n * unit).toFixed(2);
     }
   }
+
+  function setLoopSubMode(m) {
+    loopSubMode = (m === 'proc') ? 'proc' : 'own';
+    safeSet('as_loop_submode', loopSubMode);
+    document.querySelectorAll('#loopSubMode .chip').forEach((b) => b.classList.toggle('active', b.dataset.lmode === loopSubMode));
+    document.getElementById('loopOwnBox').classList.toggle('hidden', loopSubMode !== 'own');
+    document.getElementById('loopProcBox').classList.toggle('hidden', loopSubMode !== 'proc');
+    document.getElementById('themes').parentElement.classList.toggle('hidden', activeTab === 'loops' && loopSubMode === 'proc');
+    updateGoBtnLabel();
+  }
+  document.querySelectorAll('#loopSubMode .chip').forEach((b) => {
+    b.addEventListener('click', () => setLoopSubMode(b.dataset.lmode));
+  });
+  document.getElementById('procDuration').addEventListener('change', updateGoBtnLabel);
 
   function renderTab(tab) {
     activeTab = tab;
@@ -533,6 +595,7 @@
     document.getElementById(map[tab]).classList.remove('hidden');
 
     const ta = document.getElementById('themes');
+    ta.parentElement.classList.toggle('hidden', tab === 'loops' && loopSubMode === 'proc');
     ta.placeholder = (tab === 'loops')
       ? 'Описание видео (например: костёр ночью на природе) — для генерации уникальных Title и Keywords.'
       : 'Темы (по одной на строку). Пусто = авто-подбор трендов.';
@@ -547,8 +610,9 @@
       btn.addEventListener('click', () => applyPreset(tab, p.cfg));
       box.appendChild(btn);
     });
+    if (tab === 'loops') setLoopSubMode(loopSubMode);
     updateGoBtnLabel();
-    if (tab === 'loops' && pinInput.value.trim()) loadInbox();
+    if (tab === 'loops' && loopSubMode === 'own' && pinInput.value.trim()) loadInbox();
   }
 
   document.querySelectorAll('#modeTabs .tab').forEach((t) => {
@@ -557,6 +621,16 @@
 
   function applyPreset(tab, cfg) {
     if (tab === 'loops') {
+      if (cfg.lmode === 'proc') {
+        setLoopSubMode('proc');
+        if (cfg.preset) document.getElementById('procPreset').value = cfg.preset;
+        if (cfg.dur) document.getElementById('procDuration').value = String(cfg.dur);
+        if (cfg.fps) document.getElementById('procFps').value = String(cfg.fps);
+        updateGoBtnLabel();
+        if (cfg.autoRun) runBatch();
+        return;
+      }
+      setLoopSubMode('own');
       if (cfg.mode) document.getElementById('clipMode').value = cfg.mode;
       if (cfg.clips) document.getElementById('clipsCount').value = cfg.clips;
       if (cfg.dur) document.getElementById('clipDuration').value = String(cfg.dur);
@@ -661,7 +735,18 @@
 
     try {
       let res, data, msg;
-      if (activeTab === 'loops') {
+      if (activeTab === 'loops' && loopSubMode === 'proc') {
+        const preset = document.getElementById('procPreset').value;
+        const duration = Number(document.getElementById('procDuration').value || 8);
+        const fps = Number(document.getElementById('procFps').value || 30);
+        res = await fetch(API_BASE + '/adobe-proc-run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin, preset, duration, fps })
+        });
+        data = await res.json();
+        msg = '4K-луп «' + preset + '» (' + duration + 'с, $0) поставлен в рендер на сервере! Появится в Drive → Video Loops и CSV Видео.';
+      } else if (activeTab === 'loops') {
         const fileEl = document.getElementById('clipFileInput');
         const selEl = document.getElementById('inboxFileSelect');
         const driveId = selEl.value;
@@ -782,10 +867,13 @@
       const recent = data.recent_files || [];
       if (recent.length) {
         filesList.innerHTML = recent.map((f) => {
+          const kind = (f.kind || 'JPG').toUpperCase();
+          const kindCls = (kind === 'MP4' || kind === 'MOV') ? ' video' : (kind === 'PNG' ? ' vector' : '');
+          const kindTag = '<span class="pipe-tag' + kindCls + '">' + kind + '</span>';
           const qc = f.qc_score ? ('<span class="qc-badge">QC ' + f.qc_score + '</span>') : '';
-          const title = (f.title || f.filename || 'Файл').slice(0, 44);
+          const title = (f.title || f.filename || 'Файл').slice(0, 40);
           const link = f.file_url ? ('<a href="' + f.file_url + '" target="_blank" rel="noopener">Drive ↗</a>') : '';
-          return '<div class="exec-item"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + qc + title + '</span>' + link + '</div>';
+          return '<div class="exec-item"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + kindTag + qc + title + '</span>' + link + '</div>';
         }).join('');
       }
 
