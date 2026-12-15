@@ -126,7 +126,7 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">v2.1</span></div>
+    <div class="title">Stock AI <span class="badge">v2.2</span></div>
     <div class="header-actions">
       <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
       <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
@@ -162,20 +162,27 @@
 
     <!-- RASTER (JPG) FIELDS -->
     <div id="rasterFields">
-      <div class="row" style="margin-bottom:10px">
+      <div class="row3" style="margin-bottom:10px">
         <div>
-          <span class="label">Кол-во (1–15)</span>
+          <span class="label">Кол-во</span>
           <input id="countRaster" type="number" min="1" max="15" value="5">
+        </div>
+        <div>
+          <span class="label">Качество</span>
+          <select id="rasterRes">
+            <option value="2K" selected>2K (~4.3 МП)</option>
+            <option value="4K">4K (~8.3 МП)</option>
+          </select>
         </div>
         <div>
           <span class="label">Формат</span>
           <select id="rasterAr">
-            <option value="Auto (3:2 landscape — best seller, 16:9 for abstract)">Auto (3:2 / 16:9)</option>
-            <option value="3:2 (Standard horizontal — best seller)">3:2 Горизонт.</option>
-            <option value="16:9 (Widescreen banner)">16:9 Баннер</option>
-            <option value="4:5 (Vertical SMM / Ads)">4:5 Вертикаль</option>
-            <option value="9:16 (Vertical Reels / Stories)">9:16 Stories</option>
-            <option value="1:1 (Square)">1:1 Квадрат</option>
+            <option value="Auto (3:2 landscape — best seller, 16:9 for abstract)">Auto</option>
+            <option value="3:2 (Standard horizontal — best seller)">3:2</option>
+            <option value="16:9 (Widescreen banner)">16:9</option>
+            <option value="4:5 (Vertical SMM / Ads)">4:5</option>
+            <option value="9:16 (Vertical Reels / Stories)">9:16</option>
+            <option value="1:1 (Square)">1:1</option>
           </select>
         </div>
       </div>
@@ -211,18 +218,25 @@
 
     <!-- PNG ALPHA FIELDS -->
     <div id="pngFields" class="hidden">
-      <div class="row" style="margin-bottom:10px">
+      <div class="row3" style="margin-bottom:10px">
         <div>
-          <span class="label">Кол-во (1–15)</span>
+          <span class="label">Кол-во</span>
           <input id="countPng" type="number" min="1" max="15" value="5">
+        </div>
+        <div>
+          <span class="label">Качество</span>
+          <select id="pngRes">
+            <option value="2K" selected>2K (~4.2 МП)</option>
+            <option value="4K">4K (~8.3 МП)</option>
+          </select>
         </div>
         <div>
           <span class="label">Формат</span>
           <select id="pngAr">
-            <option value="1:1 (Square)">1:1 Квадрат</option>
-            <option value="3:2 (Standard horizontal — best seller)">3:2 Горизонт.</option>
-            <option value="16:9 (Widescreen banner)">16:9 Широкий</option>
-            <option value="4:5 (Vertical SMM / Ads)">4:5 Вертикаль</option>
+            <option value="1:1 (Square)">1:1</option>
+            <option value="3:2 (Standard horizontal — best seller)">3:2</option>
+            <option value="16:9 (Widescreen banner)">16:9</option>
+            <option value="4:5 (Vertical SMM / Ads)">4:5</option>
           </select>
         </div>
       </div>
@@ -348,19 +362,27 @@
 
       <div id="loopProcBox" class="hidden">
         <div style="margin-bottom:10px">
-          <span class="label">Пресет процедурного 4K-лупа ($0 · на сервере)</span>
+          <span class="label">Пресет процедурного лупа ($0 · на сервере)</span>
           <select id="procPreset">
-            <option value="gold_bokeh">Gold Bokeh — Золотое боке 4K (MP4)</option>
-            <option value="liquid_aurora">Liquid Aurora — Тёмный шёлк / градиент 4K (MP4)</option>
-            <option value="embers_dark">Fire Embers Dark — Искры костра на чёрном 4K (MP4)</option>
-            <option value="embers_alpha">Fire Embers Alpha — Искры VFX с альфой 4K (ProRes 4444 MOV)</option>
-            <option value="particles_dark">Dust Particles Dark — Частицы света 4K (MP4)</option>
-            <option value="particles_alpha">Dust Particles Alpha — Частицы VFX 4K (ProRes 4444 MOV)</option>
+            <option value="gold_bokeh">Gold Bokeh — Золотое боке (MP4)</option>
+            <option value="liquid_aurora">Liquid Aurora — Тёмный шёлк / градиент (MP4)</option>
+            <option value="embers_dark">Fire Embers Dark — Искры костра на чёрном (MP4)</option>
+            <option value="embers_alpha">Fire Embers Alpha — Искры VFX с альфой (ProRes 4444 MOV)</option>
+            <option value="particles_dark">Dust Particles Dark — Частицы света (MP4)</option>
+            <option value="particles_alpha">Dust Particles Alpha — Частицы VFX (ProRes 4444 MOV)</option>
           </select>
         </div>
-        <div class="row" style="margin-bottom:12px">
+        <div class="row3" style="margin-bottom:12px">
           <div>
-            <span class="label">Длительность</span>
+            <span class="label">Качество</span>
+            <select id="procRes">
+              <option value="1080p" selected>1080p (быстр.)</option>
+              <option value="2k">2K (1440p)</option>
+              <option value="4k">4K UHD</option>
+            </select>
+          </div>
+          <div>
+            <span class="label">Длина</span>
             <select id="procDuration">
               <option value="6">6 сек</option>
               <option value="8" selected>8 сек</option>
@@ -491,7 +513,7 @@
   });
 
   // Restore saved selects
-  ['rasterProvider','rasterStyle','rasterAr','pngProvider','pngAr','videoProvider','videoDuration','videoAr','vectorProvider','vectorStyle'].forEach((id) => {
+  ['rasterProvider','rasterStyle','rasterAr','rasterRes','pngProvider','pngAr','pngRes','videoProvider','videoDuration','videoAr','vectorProvider','vectorStyle','procPreset','procRes','procDuration','procFps'].forEach((id) => {
     const el = document.getElementById(id);
     const saved = safeGet('as_' + id, '');
     if (el && saved && Array.from(el.options).some(o => o.value === saved)) el.value = saved;
@@ -557,7 +579,8 @@
     } else if (activeTab === 'loops') {
       if (loopSubMode === 'proc') {
         const d = document.getElementById('procDuration').value || '8';
-        btn.textContent = 'Сгенерировать 4K-луп (' + d + 'с · $0)';
+        const r = (document.getElementById('procRes').value || '1080p').toUpperCase();
+        btn.textContent = 'Сгенерировать ' + r + '-луп (' + d + 'с · $0)';
       } else {
         const n = parseInt(document.getElementById('clipsCount').value, 10) || 3;
         btn.textContent = 'Нарезать и залупить · ' + n + ' клип(а)';
@@ -739,13 +762,14 @@
         const preset = document.getElementById('procPreset').value;
         const duration = Number(document.getElementById('procDuration').value || 8);
         const fps = Number(document.getElementById('procFps').value || 30);
+        const resolution = document.getElementById('procRes').value || '1080p';
         res = await fetch(API_BASE + '/adobe-proc-run', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ pin, preset, duration, fps })
+          body: JSON.stringify({ pin, preset, duration, fps, resolution })
         });
         data = await res.json();
-        msg = '4K-луп «' + preset + '» (' + duration + 'с, $0) поставлен в рендер на сервере! Появится в Drive → Video Loops и CSV Видео.';
+        msg = resolution.toUpperCase() + '-луп «' + preset + '» (' + duration + 'с, $0) поставлен в рендер на сервере! Появится в Drive → Video Loops и CSV Видео.';
       } else if (activeTab === 'loops') {
         const fileEl = document.getElementById('clipFileInput');
         const selEl = document.getElementById('inboxFileSelect');
@@ -792,14 +816,15 @@
         if (activeTab === 'raster' || activeTab === 'png') {
           const isPng = (activeTab === 'png');
           const count = Math.min(Math.max(parseInt(document.getElementById(isPng ? 'countPng' : 'countRaster').value, 10) || 5, 1), 15);
+          const resolution = document.getElementById(isPng ? 'pngRes' : 'rasterRes').value || '2K';
           bodyObj = {
-            pin, themes, count,
+            pin, themes, count, resolution,
             style_mode: isPng ? 'PNG Transparent — Isolated elements (Seedream 5.5)' : document.getElementById('rasterStyle').value,
             aspect_ratio: document.getElementById(isPng ? 'pngAr' : 'rasterAr').value,
             provider: document.getElementById(isPng ? 'pngProvider' : 'rasterProvider').value,
             output_mode: isPng ? 'png_transparent' : 'jpg'
           };
-          label = isPng ? 'PNG Alpha' : 'Фото';
+          label = (isPng ? 'PNG ' : 'Фото ') + resolution;
         } else if (activeTab === 'video') {
           endpoint = '/adobe-video-run';
           const count = Math.min(Math.max(parseInt(document.getElementById('countVideo').value, 10) || 2, 1), 10);
