@@ -126,7 +126,7 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">v2.2</span></div>
+    <div class="title">Stock AI <span class="badge">v2.3</span></div>
     <div class="header-actions">
       <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
       <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
@@ -148,7 +148,7 @@
   </div>
 
   <div class="card" id="presetsCard">
-    <span class="label">Быстрый запуск (1 тап)</span>
+    <span class="label">Пресеты (подставить настройки)</span>
     <div class="presets" id="presetsBox"></div>
   </div>
 
@@ -162,6 +162,13 @@
 
     <!-- RASTER (JPG) FIELDS -->
     <div id="rasterFields">
+      <div style="margin-bottom:10px">
+        <span class="label">Сервис генерации</span>
+        <div class="chips" id="rasterServiceChips">
+          <button type="button" class="chip active" data-rsvc="fal">fal.ai (Seedream / FLUX / Ideogram)</button>
+          <button type="button" class="chip" data-rsvc="piapi">PiAPI (Nano Banana)</button>
+        </div>
+      </div>
       <div class="row3" style="margin-bottom:10px">
         <div>
           <span class="label">Кол-во</span>
@@ -187,19 +194,8 @@
         </div>
       </div>
       <div style="margin-bottom:10px">
-        <span class="label">Модель генерации (fal.ai + PiAPI)</span>
-        <select id="rasterProvider">
-          <option value="fal_seedream_45" data-cost="0.04">fal · Seedream 4.5 (4K, $0.04)</option>
-          <option value="fal_seedream_55" data-cost="0.04">fal · Seedream 5.5 (Новый 4K, $0.04)</option>
-          <option value="fal_nano_banana_2" data-cost="0.04">fal · Nano Banana 2 (4K, $0.04)</option>
-          <option value="fal_nano_banana_pro" data-cost="0.10">fal · Nano Banana Pro (4K, ~$0.10)</option>
-          <option value="fal_flux_2_pro" data-cost="0.045">fal · FLUX.2 Pro (Фотореализм 4MP, ~$0.045)</option>
-          <option value="fal_flux_ultra_raw" data-cost="0.06">fal · FLUX 1.1 Ultra Raw (Натур. фото, ~$0.06)</option>
-          <option value="fal_recraft_v4_pro" data-cost="0.04">fal · Recraft V4 Pro (Дизайн/Мокапы, ~$0.04)</option>
-          <option value="piapi_nb3" data-cost="0.06">PiAPI · Nano Banana 3 (4K, ~$0.06)</option>
-          <option value="piapi_nb21_2k" data-cost="0.04">PiAPI · Nano Banana 2.1 (2K хит, $0.04)</option>
-          <option value="piapi_nb21_4k" data-cost="0.09">PiAPI · Nano Banana 2.1 (4K, $0.09)</option>
-        </select>
+        <span class="label">Модель генерации</span>
+        <select id="rasterProvider"></select>
       </div>
       <div style="margin-bottom:12px">
         <span class="label">Режим стиля</span>
@@ -489,7 +485,39 @@
 
   let activeTab = safeGet('as_tab_v2', 'raster');
   let loopSubMode = safeGet('as_loop_submode', 'own');
+  let rasterService = safeGet('as_raster_service', 'fal');
   let pollTimer = null;
+  let cooldownTimer = null;
+
+  const RASTER_MODELS = {
+    fal: [
+      { value: 'fal_seedream_45', cost: 0.04, label: 'Seedream 4.5 · $0.04 (2K/4K фикс — хит)' },
+      { value: 'fal_flux_ultra_raw', cost: 0.06, label: 'FLUX 1.1 Ultra Raw · $0.06 (натур. фото 4 МП)' },
+      { value: 'fal_ideogram_v3', cost: 0.06, label: 'Ideogram V3 · ~$0.06 (дизайн / текст)' }
+    ],
+    piapi: [
+      { value: 'piapi_nb21_2k', cost: 0.04, label: 'Nano Banana 2.1 · 2K · $0.04 (хит)' },
+      { value: 'piapi_nb3', cost: 0.06, label: 'Nano Banana 3 · 4K · ~$0.06' },
+      { value: 'piapi_nb21_4k', cost: 0.09, label: 'Nano Banana 2.1 · 4K · $0.09' }
+    ]
+  };
+
+  function setRasterService(svc, preferredModel) {
+    rasterService = (svc === 'piapi') ? 'piapi' : 'fal';
+    safeSet('as_raster_service', rasterService);
+    document.querySelectorAll('#rasterServiceChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.rsvc === rasterService));
+    const sel = document.getElementById('rasterProvider');
+    const list = RASTER_MODELS[rasterService];
+    const saved = preferredModel || safeGet('as_rasterProvider_' + rasterService, list[0].value);
+    sel.innerHTML = list.map((m) => '<option value="' + m.value + '" data-cost="' + m.cost + '">' + m.label + '</option>').join('');
+    sel.value = list.some((m) => m.value === saved) ? saved : list[0].value;
+    safeSet('as_rasterProvider_' + rasterService, sel.value);
+    safeSet('as_rasterProvider', sel.value);
+    updateGoBtnLabel();
+  }
+  document.querySelectorAll('#rasterServiceChips .chip').forEach((b) => {
+    b.addEventListener('click', () => setRasterService(b.dataset.rsvc));
+  });
 
   // PIN drawer management
   const pinInput = document.getElementById('pin');
@@ -517,8 +545,13 @@
     const el = document.getElementById(id);
     const saved = safeGet('as_' + id, '');
     if (el && saved && Array.from(el.options).some(o => o.value === saved)) el.value = saved;
-    if (el) el.addEventListener('change', () => { safeSet('as_' + id, el.value); updateGoBtnLabel(); });
+    if (el) el.addEventListener('change', () => {
+      safeSet('as_' + id, el.value);
+      if (id === 'rasterProvider') safeSet('as_rasterProvider_' + rasterService, el.value);
+      updateGoBtnLabel();
+    });
   });
+  setRasterService(rasterService);
   ['countRaster','countPng','countVideo','countVector','clipsCount'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', updateGoBtnLabel);
@@ -526,10 +559,10 @@
 
   const TAB_PRESETS = {
     raster: [
-      { title: '5x Фоны / Тени', sub: '16:9 · Seedream 4.5 ($0.20)', cfg: { count: 5, provider: 'fal_seedream_45', style: 'Abstract & tactile organic backgrounds (16:9)', ar: '16:9 (Widescreen banner)' } },
-      { title: '5x Фотореализм', sub: '3:2 · FLUX.2 Pro (~$0.23)', cfg: { count: 5, provider: 'fal_flux_2_pro', style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)' } },
-      { title: '5x Nano Banana 2', sub: '3:2 · 4K fal ($0.20)', cfg: { count: 5, provider: 'fal_nano_banana_2', style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: '3:2 (Standard horizontal — best seller)' } },
-      { title: '5x Мокапы / Дизайн', sub: '3:2 · Recraft V4 Pro (~$0.20)', cfg: { count: 5, provider: 'fal_recraft_v4_pro', style: 'Product mockups (blank labels)', ar: '3:2 (Standard horizontal — best seller)' } }
+      { title: '5x Фоны / Тени', sub: '16:9 · fal Seedream 4.5 ($0.20)', cfg: { count: 5, service: 'fal', provider: 'fal_seedream_45', style: 'Abstract & tactile organic backgrounds (16:9)', ar: '16:9 (Widescreen banner)' } },
+      { title: '5x Натур. фото', sub: '3:2 · fal FLUX Ultra Raw ($0.30)', cfg: { count: 5, service: 'fal', provider: 'fal_flux_ultra_raw', style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)' } },
+      { title: '5x Nano Banana 2K', sub: '3:2 · PiAPI NB 2.1 ($0.20)', cfg: { count: 5, service: 'piapi', provider: 'piapi_nb21_2k', style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: '3:2 (Standard horizontal — best seller)' } },
+      { title: '5x Дизайн / Текст', sub: '3:2 · fal Ideogram V3 (~$0.30)', cfg: { count: 5, service: 'fal', provider: 'fal_ideogram_v3', style: 'Product mockups (blank labels)', ar: '3:2 (Standard horizontal — best seller)' } }
     ],
     png: [
       { title: '5x Нативная Альфа', sub: '1:1 · Seedream 5.5 (~$0.20)', cfg: { count: 5, provider: 'png_seedream_55', ar: '1:1 (Square)' } },
@@ -667,7 +700,10 @@
     document.getElementById('themes').value = cfg.themes || '';
     if (tab === 'raster') {
       document.getElementById('countRaster').value = String(cfg.count || 5);
-      if (cfg.provider) document.getElementById('rasterProvider').value = cfg.provider;
+      if (cfg.service || cfg.provider) {
+        const svc = cfg.service || (String(cfg.provider || '').startsWith('piapi') ? 'piapi' : 'fal');
+        setRasterService(svc, cfg.provider);
+      }
       if (cfg.style) document.getElementById('rasterStyle').value = cfg.style;
       if (cfg.ar) document.getElementById('rasterAr').value = cfg.ar;
     } else if (tab === 'png') {
@@ -685,7 +721,7 @@
       if (cfg.style) document.getElementById('vectorStyle').value = cfg.style;
     }
     updateGoBtnLabel();
-    runBatch();
+    showToast('Пресет подставлен — проверь сумму на кнопке и жми «Запустить».', true);
   }
 
   document.getElementById('clipFileInput').addEventListener('change', (e) => {
@@ -857,14 +893,25 @@
       if (res.ok && data.ok) {
         showToast(msg, true);
         setTimeout(loadStatus, 3500);
+        clearTimeout(cooldownTimer);
+        btn.disabled = true;
+        btn.textContent = 'Запущено · защита 8с...';
+        cooldownTimer = setTimeout(() => {
+          cooldownTimer = null;
+          btn.disabled = false;
+          updateGoBtnLabel();
+        }, 8000);
+        return;
       } else {
         showToast('Ошибка: ' + (data.error || ('HTTP ' + res.status)), false);
       }
     } catch (e) {
       showToast('Ошибка сети: ' + e.message, false);
     } finally {
-      btn.disabled = false;
-      updateGoBtnLabel();
+      if (!cooldownTimer) {
+        btn.disabled = false;
+        updateGoBtnLabel();
+      }
     }
   }
 
