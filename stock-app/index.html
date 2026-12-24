@@ -126,7 +126,7 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">v2.4</span></div>
+    <div class="title">Stock AI <span class="badge">v2.5</span></div>
     <div class="header-actions">
       <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
       <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
@@ -248,18 +248,15 @@
     <!-- AI VIDEO FIELDS -->
     <div id="videoFields" class="hidden">
       <div style="margin-bottom:10px">
-        <span class="label">Видео-модель (без звука)</span>
-        <select id="videoProvider">
-          <option value="fal_veo31_lite" data-cps="0.05">fal · Veo 3.1 Lite (1080p, ~$0.05/с)</option>
-          <option value="fal_veo31_fast" data-cps="0.10">fal · Veo 3.1 Fast (1080p, ~$0.10/с)</option>
-          <option value="fal_veo31_fast_4k" data-cps="0.30">fal · Veo 3.1 Fast (4K UHD, ~$0.30/с)</option>
-          <option value="fal_veo31_std_4k" data-cps="0.40">fal · Veo 3.1 Standard (4K UHD, ~$0.40/с)</option>
-          <option value="fal_kling_3_pro" data-cps="0.12">fal · Kling 3.0 Pro (1080p, до 15с, ~$0.12/с)</option>
-          <option value="fal_kling_26_pro" data-cps="0.10">fal · Kling 2.6 Pro (1080p, 5/10с, ~$0.10/с)</option>
-          <option value="fal_wan_3" data-cps="0.20">fal · Wan 3.0 (1080p, плавный, ~$0.20/с)</option>
-          <option value="piapi_veo3" data-cps="0.10">PiAPI · Veo 3 Fast (1080p, резерв)</option>
-          <option value="piapi_kling" data-cps="0.08">PiAPI · Kling Video (5/10с, резерв)</option>
-        </select>
+        <span class="label">Сервис видео</span>
+        <div class="chips" id="videoServiceChips">
+          <button type="button" class="chip active" data-vsvc="fal">fal.ai (LTX-2.3 / Veo Lite)</button>
+          <button type="button" class="chip" data-vsvc="piapi">PiAPI (Hailuo / Kling / Veo)</button>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <span class="label">Видео-модель (1080p, без звука)</span>
+        <select id="videoProvider"></select>
       </div>
       <div class="row3" style="margin-bottom:12px">
         <div>
@@ -269,10 +266,9 @@
         <div>
           <span class="label">Длина</span>
           <select id="videoDuration">
-            <option value="6s">6 сек</option>
+            <option value="6s" selected>6 сек</option>
             <option value="8s">8 сек</option>
             <option value="10s">10 сек (Kling)</option>
-            <option value="15s">15 сек (Kling 3)</option>
             <option value="4s">4 сек</option>
           </select>
         </div>
@@ -484,8 +480,39 @@
   let activeTab = safeGet('as_tab_v2', 'raster');
   let loopSubMode = safeGet('as_loop_submode', 'own');
   let rasterService = safeGet('as_raster_service', 'fal');
+  let videoService = safeGet('as_video_service', 'fal');
   let pollTimer = null;
   let cooldownTimer = null;
+
+  const VIDEO_MODELS = {
+    fal: [
+      { value: 'fal_veo31_lite', cps: 0.05, label: 'Veo 3.1 Lite · $0.05/с (1080p — проверен)' },
+      { value: 'fal_ltx23_fast', cps: 0.04, label: 'LTX-2.3 Fast · $0.04/с (1080p — самый дешёвый)' },
+      { value: 'fal_ltx23_pro', cps: 0.06, label: 'LTX-2.3 Pro · $0.06/с (1080p — выше качество)' }
+    ],
+    piapi: [
+      { value: 'piapi_hailuo', cps: 0.04, label: 'Hailuo / MiniMax · ~$0.04/с (1080p, 6с)' },
+      { value: 'piapi_kling', cps: 0.05, label: 'Kling Std · ~$0.05/с (5/10с, физика)' },
+      { value: 'piapi_veo3', cps: 0.06, label: 'Veo 3 Fast · ~$0.06/с (1080p)' }
+    ]
+  };
+
+  function setVideoService(svc, preferredModel) {
+    videoService = (svc === 'piapi') ? 'piapi' : 'fal';
+    safeSet('as_video_service', videoService);
+    document.querySelectorAll('#videoServiceChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.vsvc === videoService));
+    const sel = document.getElementById('videoProvider');
+    const list = VIDEO_MODELS[videoService];
+    const saved = preferredModel || safeGet('as_videoProvider_' + videoService, list[0].value);
+    sel.innerHTML = list.map((m) => '<option value="' + m.value + '" data-cps="' + m.cps + '">' + m.label + '</option>').join('');
+    sel.value = list.some((m) => m.value === saved) ? saved : list[0].value;
+    safeSet('as_videoProvider_' + videoService, sel.value);
+    safeSet('as_videoProvider', sel.value);
+    updateGoBtnLabel();
+  }
+  document.querySelectorAll('#videoServiceChips .chip').forEach((b) => {
+    b.addEventListener('click', () => setVideoService(b.dataset.vsvc));
+  });
 
   const RASTER_MODELS = {
     fal: [
@@ -546,10 +573,12 @@
     if (el) el.addEventListener('change', () => {
       safeSet('as_' + id, el.value);
       if (id === 'rasterProvider') safeSet('as_rasterProvider_' + rasterService, el.value);
+      if (id === 'videoProvider') safeSet('as_videoProvider_' + videoService, el.value);
       updateGoBtnLabel();
     });
   });
   setRasterService(rasterService);
+  setVideoService(videoService);
   ['countRaster','countPng','countVideo','countVector','clipsCount'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', updateGoBtnLabel);
@@ -569,10 +598,10 @@
       { title: '3x Nano Banana 3 (4K)', sub: '1:1 · 8.3 МП альфа (~$0.39)', cfg: { count: 3, res: '4K', provider: 'png_nb3_native', ar: '1:1 (Square)' } }
     ],
     video: [
-      { title: '2x Искры / VFX', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 glowing orange campfire embers drifting slowly upward on pure black background, no people\nWidescreen 16:9 warm golden bokeh particles gently floating on dark background, no people' } },
-      { title: '1x Kling 3.0 (10с)', sub: '16:9 · Физика огня (~$1.20)', cfg: { count: 1, provider: 'fal_kling_3_pro', duration: '10s', ar: '16:9', themes: 'Widescreen 16:9 slow motion campfire wood flames and glowing embers at night on dark background, static tripod, no people' } },
-      { title: '2x Шёлк / Волны', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 dark indigo and teal smooth flowing liquid silk wave backdrop, no people' } },
-      { title: '1x Нативный 4K', sub: '16:9 · Veo 3.1 Fast ($1.80)', cfg: { count: 1, provider: 'fal_veo31_fast_4k', duration: '6s', ar: '16:9' } }
+      { title: '2x Искры / VFX', sub: '16:9 · fal Veo Lite 6с ($0.60)', cfg: { count: 2, service: 'fal', provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 glowing orange campfire embers drifting slowly upward on pure black background, no people\nWidescreen 16:9 warm golden bokeh particles gently floating on dark background, no people' } },
+      { title: '2x Дешёвый LTX', sub: '16:9 · fal LTX-2.3 Fast 6с ($0.48)', cfg: { count: 2, service: 'fal', provider: 'fal_ltx23_fast', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 dark indigo and teal smooth flowing liquid silk wave backdrop, no people\nWidescreen 16:9 abstract soft golden sunlight shadows moving gently across minimalist plaster wall, no people' } },
+      { title: '2x Hailuo (PiAPI)', sub: '16:9 · PiAPI Hailuo 6с (~$0.48)', cfg: { count: 2, service: 'piapi', provider: 'piapi_hailuo', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 slow motion ocean waves gently rolling onto dark volcanic sand beach at sunset, no people' } },
+      { title: '1x Kling Огонь', sub: '16:9 · PiAPI Kling 5-6с (~$0.30)', cfg: { count: 1, service: 'piapi', provider: 'piapi_kling', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 slow motion campfire wood flames and glowing embers at night on dark background, static tripod, no people' } }
     ],
     loops: [
       { title: '3x Лупа из видео', sub: '8с · костёр / природа · кроссфейд', cfg: { lmode: 'own', mode: 'seamless_loop', clips: '3', dur: 8, start: 0, step: 10, desc: 'Warm campfire flames and glowing wood embers burning at night' } },
@@ -713,7 +742,10 @@
       if (cfg.ar) document.getElementById('pngAr').value = cfg.ar;
     } else if (tab === 'video') {
       document.getElementById('countVideo').value = String(cfg.count || 2);
-      if (cfg.provider) document.getElementById('videoProvider').value = cfg.provider;
+      if (cfg.service || cfg.provider) {
+        const svc = cfg.service || (String(cfg.provider || '').startsWith('piapi') ? 'piapi' : 'fal');
+        setVideoService(svc, cfg.provider);
+      }
       if (cfg.duration) document.getElementById('videoDuration').value = cfg.duration;
       if (cfg.ar) document.getElementById('videoAr').value = cfg.ar;
     } else if (tab === 'vector') {
