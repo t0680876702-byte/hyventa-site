@@ -165,7 +165,7 @@
       <div style="margin-bottom:10px">
         <span class="label">Сервис генерации</span>
         <div class="chips" id="rasterServiceChips">
-          <button type="button" class="chip active" data-rsvc="fal">fal.ai (Seedream / FLUX / Ideogram)</button>
+          <button type="button" class="chip active" data-rsvc="fal">fal.ai (Seedream / FLUX / Imagen 4)</button>
           <button type="button" class="chip" data-rsvc="piapi">PiAPI (Nano Banana)</button>
         </div>
       </div>
@@ -493,7 +493,7 @@
     fal: [
       { value: 'fal_seedream_45', cost: 0.04, label: 'Seedream 4.5 · $0.04 (2K/4K фикс — хит)' },
       { value: 'fal_flux_ultra_raw', cost: 0.06, label: 'FLUX 1.1 Ultra Raw · $0.06 (натур. фото 4 МП)' },
-      { value: 'fal_ideogram_v3', cost: 0.06, label: 'Ideogram V3 · ~$0.06 (дизайн / текст)' }
+      { value: 'fal_imagen4', cost: 0.04, label: 'Google Imagen 4 · $0.04 (2K ≥4 МП, фото/свет)' }
     ],
     piapi: [
       { value: 'piapi_nb21_2k', cost: 0.04, label: 'Nano Banana 2.1 · 2K · $0.04 (хит)' },
@@ -562,7 +562,7 @@
       { title: '5x Фоны / Тени', sub: '16:9 · fal Seedream 4.5 ($0.20)', cfg: { count: 5, service: 'fal', provider: 'fal_seedream_45', style: 'Abstract & tactile organic backgrounds (16:9)', ar: '16:9 (Widescreen banner)' } },
       { title: '5x Натур. фото', sub: '3:2 · fal FLUX Ultra Raw ($0.30)', cfg: { count: 5, service: 'fal', provider: 'fal_flux_ultra_raw', style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)' } },
       { title: '5x Nano Banana 2K', sub: '3:2 · PiAPI NB 2.1 ($0.20)', cfg: { count: 5, service: 'piapi', provider: 'piapi_nb21_2k', style: 'Top Sellers NO FACES (textures, mockups, interiors, objects, concepts)', ar: '3:2 (Standard horizontal — best seller)' } },
-      { title: '5x Дизайн / Текст', sub: '3:2 · fal Ideogram V3 (~$0.30)', cfg: { count: 5, service: 'fal', provider: 'fal_ideogram_v3', style: 'Product mockups (blank labels)', ar: '3:2 (Standard horizontal — best seller)' } }
+      { title: '5x Imagen 4 (2K)', sub: '4:3 · fal Imagen 4 ($0.20)', cfg: { count: 5, service: 'fal', provider: 'fal_imagen4', style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)' } }
     ],
     png: [
       { title: '5x Нативная Альфа', sub: '1:1 · Seedream 5.5 (~$0.20)', cfg: { count: 5, provider: 'png_seedream_55', ar: '1:1 (Square)' } },
