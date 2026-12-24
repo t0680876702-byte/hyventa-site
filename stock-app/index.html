@@ -126,7 +126,7 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">v2.3</span></div>
+    <div class="title">Stock AI <span class="badge">v2.4</span></div>
     <div class="header-actions">
       <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
       <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
@@ -237,12 +237,10 @@
         </div>
       </div>
       <div style="margin-bottom:12px">
-        <span class="label">Движок прозрачного PNG (Alpha)</span>
+        <span class="label">Движок прозрачного PNG (Нативная альфа, без вырезки)</span>
         <select id="pngProvider">
-          <option value="png_seedream_55" data-cost="0.04">fal · Seedream 5.5 (Нативная альфа, ~$0.04)</option>
-          <option value="png_nb2_birefnet" data-cost="0.05">fal · Nano Banana 2 (4K) + BiRefNet вырезка (~$0.05)</option>
-          <option value="png_flux2_birefnet" data-cost="0.06">fal · FLUX.2 Pro + BiRefNet вырезка (~$0.06)</option>
-          <option value="png_recraft_birefnet" data-cost="0.05">fal · Recraft V4 Pro + BiRefNet вырезка (~$0.05)</option>
+          <option value="png_seedream_55" data-cost2k="0.06" data-cost4k="0.13">fal · Seedream 5.5 (Нативная альфа · 2K ~$0.06 / 4K ~$0.13)</option>
+          <option value="png_nb3_native" data-cost2k="0.06" data-cost4k="0.13">fal · Google Nano Banana 3 (Нативная альфа · 2K ~$0.06 / 4K ~$0.13)</option>
         </select>
       </div>
     </div>
@@ -565,10 +563,10 @@
       { title: '5x Imagen 4 (2K)', sub: '4:3 · fal Imagen 4 ($0.20)', cfg: { count: 5, service: 'fal', provider: 'fal_imagen4', style: 'Photorealistic without people (objects, food, interiors & workspaces)', ar: '3:2 (Standard horizontal — best seller)' } }
     ],
     png: [
-      { title: '5x Нативная Альфа', sub: '1:1 · Seedream 5.5 (~$0.20)', cfg: { count: 5, provider: 'png_seedream_55', ar: '1:1 (Square)' } },
-      { title: '5x 4K + Вырезка', sub: '1:1 · NB2 + BiRefNet (~$0.25)', cfg: { count: 5, provider: 'png_nb2_birefnet', ar: '1:1 (Square)' } },
-      { title: '3x Предметы FLUX', sub: '1:1 · FLUX.2 + BiRefNet (~$0.18)', cfg: { count: 3, provider: 'png_flux2_birefnet', ar: '1:1 (Square)' } },
-      { title: '5x 3D / Иконки', sub: '1:1 · Recraft + BiRefNet (~$0.25)', cfg: { count: 5, provider: 'png_recraft_birefnet', ar: '1:1 (Square)' } }
+      { title: '5x Seedream 5.5 (2K)', sub: '1:1 · Нативная альфа (~$0.30)', cfg: { count: 5, res: '2K', provider: 'png_seedream_55', ar: '1:1 (Square)' } },
+      { title: '5x Nano Banana 3 (2K)', sub: '1:1 · Нативная альфа (~$0.30)', cfg: { count: 5, res: '2K', provider: 'png_nb3_native', ar: '1:1 (Square)' } },
+      { title: '3x Seedream 5.5 (4K)', sub: '1:1 · 8.3 МП альфа (~$0.39)', cfg: { count: 3, res: '4K', provider: 'png_seedream_55', ar: '1:1 (Square)' } },
+      { title: '3x Nano Banana 3 (4K)', sub: '1:1 · 8.3 МП альфа (~$0.39)', cfg: { count: 3, res: '4K', provider: 'png_nb3_native', ar: '1:1 (Square)' } }
     ],
     video: [
       { title: '2x Искры / VFX', sub: '16:9 · Veo 3.1 Lite (~$0.60)', cfg: { count: 2, provider: 'fal_veo31_lite', duration: '6s', ar: '16:9', themes: 'Widescreen 16:9 glowing orange campfire embers drifting slowly upward on pure black background, no people\nWidescreen 16:9 warm golden bokeh particles gently floating on dark background, no people' } },
@@ -601,8 +599,10 @@
     } else if (activeTab === 'png') {
       const n = parseInt(document.getElementById('countPng').value, 10) || 5;
       const sel = document.getElementById('pngProvider');
-      const unit = parseFloat(sel.options[sel.selectedIndex]?.dataset?.cost || '0.04');
-      btn.textContent = 'Запустить · ' + n + ' PNG · ~$' + (n * unit).toFixed(2);
+      const resTier = document.getElementById('pngRes').value || '2K';
+      const ds = sel.options[sel.selectedIndex]?.dataset || {};
+      const unit = parseFloat((resTier === '4K' ? ds.cost4k : ds.cost2k) || ds.cost || '0.06');
+      btn.textContent = 'Запустить · ' + n + ' PNG (' + resTier + ') · ~$' + (n * unit).toFixed(2);
     } else if (activeTab === 'video') {
       const n = parseInt(document.getElementById('countVideo').value, 10) || 2;
       const sec = parseInt(document.getElementById('videoDuration').value, 10) || 6;
@@ -708,6 +708,7 @@
       if (cfg.ar) document.getElementById('rasterAr').value = cfg.ar;
     } else if (tab === 'png') {
       document.getElementById('countPng').value = String(cfg.count || 5);
+      if (cfg.res) document.getElementById('pngRes').value = cfg.res;
       if (cfg.provider) document.getElementById('pngProvider').value = cfg.provider;
       if (cfg.ar) document.getElementById('pngAr').value = cfg.ar;
     } else if (tab === 'video') {
