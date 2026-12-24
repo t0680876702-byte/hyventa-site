@@ -126,7 +126,7 @@
 </head>
 <body>
   <div class="header">
-    <div class="title">Stock AI <span class="badge">v2.5</span></div>
+    <div class="title">Stock AI <span class="badge">v2.6</span></div>
     <div class="header-actions">
       <button id="installBtn" class="hdr-btn install-btn" type="button">Установить</button>
       <button id="pinToggleBtn" class="hdr-btn warn" type="button">🔒 PIN</button>
@@ -355,11 +355,7 @@
           <span class="label">Пресет процедурного лупа ($0 · на сервере)</span>
           <select id="procPreset">
             <option value="gold_bokeh">Gold Bokeh — Золотое боке (MP4)</option>
-            <option value="liquid_aurora">Liquid Aurora — Тёмный шёлк / градиент (MP4)</option>
-            <option value="embers_dark">Fire Embers Dark — Искры костра на чёрном (MP4)</option>
             <option value="embers_alpha">Fire Embers Alpha — Искры VFX с альфой (ProRes 4444 MOV)</option>
-            <option value="particles_dark">Dust Particles Dark — Частицы света (MP4)</option>
-            <option value="particles_alpha">Dust Particles Alpha — Частицы VFX (ProRes 4444 MOV)</option>
           </select>
         </div>
         <div class="row3" style="margin-bottom:12px">
@@ -415,8 +411,7 @@
         <span class="label">Генератор вектора (SVG → EPS + PNG)</span>
         <select id="vectorProvider">
           <option value="fal_recraft_v4" data-cost="0.08">fal · Recraft V4 Vector ($0.08/SVG)</option>
-          <option value="fal_recraft_v4_pro" data-cost="0.30">fal · Recraft V4 Pro Vector ($0.30/SVG)</option>
-          <option value="recraft_direct" data-cost="0.08">Recraft API прямой (резерв)</option>
+          <option value="recraft_direct" data-cost="0.08">Recraft API прямой ($0.08/SVG, резерв)</option>
         </select>
       </div>
     </div>
@@ -606,14 +601,14 @@
     loops: [
       { title: '3x Лупа из видео', sub: '8с · костёр / природа · кроссфейд', cfg: { lmode: 'own', mode: 'seamless_loop', clips: '3', dur: 8, start: 0, step: 10, desc: 'Warm campfire flames and glowing wood embers burning at night' } },
       { title: '5x Вырезок по 6с', sub: 'Из твоего видео (Drive Inbox)', cfg: { lmode: 'own', mode: 'seamless_loop', clips: '5', dur: 6, start: 0, step: 8 } },
-      { title: '$0 4K Боке / Шёлк', sub: 'Сервер · Gold Bokeh 8с MP4', cfg: { lmode: 'proc', preset: 'gold_bokeh', dur: '8', fps: '30', autoRun: true } },
-      { title: '$0 4K Искры Alpha', sub: 'Сервер · ProRes 4444 MOV', cfg: { lmode: 'proc', preset: 'embers_alpha', dur: '8', fps: '30', autoRun: true } }
+      { title: '$0 4K Боке', sub: 'Сервер · Gold Bokeh 8с MP4', cfg: { lmode: 'proc', preset: 'gold_bokeh', dur: '8', fps: '30' } },
+      { title: '$0 4K Искры Alpha', sub: 'Сервер · ProRes 4444 MOV', cfg: { lmode: 'proc', preset: 'embers_alpha', dur: '8', fps: '30' } }
     ],
     vector: [
       { title: '3x Иконки / Стрелки', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'utility_sets' } },
       { title: '3x Весна / Цветы', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'seasonal' } },
-      { title: '1x Pro Вектор', sub: 'Recraft V4 Pro ($0.30)', cfg: { count: 1, provider: 'fal_recraft_v4_pro', style: 'business' } },
-      { title: '3x Бизнес / Схемы', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'business' } }
+      { title: '3x Бизнес / Схемы', sub: 'Recraft V4 ($0.24)', cfg: { count: 3, provider: 'fal_recraft_v4', style: 'business' } },
+      { title: '5x Авто-микс', sub: 'Recraft V4 ($0.40)', cfg: { count: 5, provider: 'fal_recraft_v4', style: 'auto' } }
     ]
   };
 
